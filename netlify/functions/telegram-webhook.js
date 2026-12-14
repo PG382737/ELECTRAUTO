@@ -62,10 +62,14 @@ async function uploadToStorage(filePath, filename, contentType) {
         throw new Error(`Storage upload failed: ${uploadRes.status} ${text}`);
     }
 
-    const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/garage-media/${safeName}`;
-    // Supabase image transform URL (works for images; used as thumb_url)
-    const renderUrl = `${SUPABASE_URL}/storage/v1/render/image/public/garage-media/${safeName}?width=400&quality=75`;
-    return { publicUrl, renderUrl };
+    // Plain object URL only. Never hand out /render/image/ URLs: each distinct
+    // image resized that way counts against the plan's transformation quota.
+    return `${SUPABASE_URL}/storage/v1/object/public/garage-media/${safeName}`;
+}
+
+async function uploadTelegramFile(fileId, filename, contentType) {
+    const filePath = await getTelegramFilePath(fileId);
+    return uploadToStorage(filePath, filename, contentType);
 }
 
 exports.handler = async (event) => {
@@ -90,9 +94,13 @@ exports.handler = async (event) => {
         let fileId, thumbFileId, mediaType, filename, contentType;
 
         if (message.photo && message.photo.length > 0) {
-            // Take the highest-resolution photo
-            const photo = message.photo[message.photo.length - 1];
+            // Telegram sends the same photo in several sizes, smallest first.
+            // Keep the largest as the file and a ~320px copy as the thumbnail.
+            const sizes = message.photo;
+            const photo = sizes[sizes.length - 1];
             fileId = photo.file_id;
+            const small = sizes.find(s => Math.max(s.width, s.height) >= 320);
+            thumbFileId = small && small.file_id !== fileId ? small.file_id : null;
             mediaType = 'image';
             filename = 'photo.jpg';
             contentType = 'image/jpeg';
@@ -110,20 +118,14 @@ exports.handler = async (event) => {
         const existing = await supaFetch(`garage_media?telegram_file_id=eq.${encodeURIComponent(fileId)}&limit=1&select=id`);
         if (existing && existing.length > 0) return respOk;
 
-        // Upload main file
-        const mainFilePath = await getTelegramFilePath(fileId);
-        const { publicUrl: fileUrl, renderUrl } = await uploadToStorage(mainFilePath, filename, contentType);
+        const fileUrl = await uploadTelegramFile(fileId, filename, contentType);
 
-        // Generate thumb_url
+        // Thumbnail: Telegram's own smaller copy (photo) or preview frame (video).
+        // Without one the gallery falls back to file_url.
         let thumbUrl = null;
-        if (mediaType === 'image') {
-            // Reuse the Supabase render transform for thumbnails
-            thumbUrl = renderUrl;
-        } else if (thumbFileId) {
+        if (thumbFileId) {
             try {
-                const thumbFilePath = await getTelegramFilePath(thumbFileId);
-                const { renderUrl: thumbRenderUrl } = await uploadToStorage(thumbFilePath, 'thumb.jpg', 'image/jpeg');
-                thumbUrl = thumbRenderUrl;
+                thumbUrl = await uploadTelegramFile(thumbFileId, 'thumb.jpg', 'image/jpeg');
             } catch (e) {
                 thumbUrl = null; // Not fatal
             }
