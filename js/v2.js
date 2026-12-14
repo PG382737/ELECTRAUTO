@@ -19,6 +19,11 @@
             }
         });
 
+        // Liens vers un site bilingue : chaque langue a sa propre adresse.
+        document.querySelectorAll('[data-href-fr][data-href-en]').forEach(function(el) {
+            el.setAttribute('href', el.getAttribute('data-href-' + lang));
+        });
+
         try { localStorage.setItem('electrauto-lang', lang); } catch(e) {}
     };
 
