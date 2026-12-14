@@ -917,7 +917,7 @@ img { max-width:100%; height:auto; display:block; }
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 36px 32px 30px;
+    padding: 36px 32px 0;
     overflow: hidden;
     box-shadow: 0 18px 48px rgba(0,0,0,0.14);
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
@@ -1018,41 +1018,22 @@ img { max-width:100%; height:auto; display:block; }
     transform: rotate(-45deg);
 }
 
-.venture__foot {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
+/* Bouton du bas : meme bande que "Details" des cartes de services
+   (classe scard__more), etiree jusqu'aux bords de la carte. */
+.venture .venture__more {
+    margin: auto -32px 0;
 }
 
-.venture__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    line-height: 1.4;
-}
-
-.venture__badge svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
-
-.venture__foot .btn { padding: 12px 22px; }
-.venture__foot .btn svg { width: 16px; height: 16px; }
+.venture__more:hover svg { transform: translate(2px, -2px); }
 
 @media (max-width: 860px) {
     .ventures { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
-    .venture { padding: 30px 22px 24px; }
+    .venture { padding: 30px 22px 0; }
+    .venture .venture__more { margin-left: -22px; margin-right: -22px; }
     .venture__name { font-size: 1.15rem; }
-    .venture__foot { flex-direction: column; align-items: stretch; }
-    .venture__foot .btn { justify-content: center; }
 }
 
 /* Theme clair : cartes blanches comme les cartes de services */
@@ -1067,12 +1048,10 @@ img { max-width:100%; height:auto; display:block; }
     box-shadow: 0 10px 36px rgba(0,0,0,0.13);
 }
 [data-theme="light"] .venture__icon { background: #fdf3e4; border-color: rgba(207,138,46,0.15); }
-[data-theme="light"] .venture__url,
-[data-theme="light"] .venture__badge { color: #888; }
+[data-theme="light"] .venture__url { color: #888; }
 [data-theme="light"] .venture__pitch { color: var(--accent-dark); }
 [data-theme="light"] .venture__text { color: #777; }
 [data-theme="light"] .venture__list li { color: #555; }
-[data-theme="light"] .venture__foot { border-top-color: rgba(0,0,0,0.08); }
 
 /* ============================================
    ABOUT
@@ -1198,6 +1177,9 @@ img { max-width:100%; height:auto; display:block; }
     width: 100%;
     height: 200px;
     object-fit: cover;
+    /* Un peu au-dessus du centre : sur les photos d'auto, le vehicule est
+       souvent dans le haut du cadre et un cadrage centre lui coupe le toit. */
+    object-position: center 22%;
     background: var(--bg-elevated);
 }
 
