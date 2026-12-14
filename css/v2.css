@@ -490,7 +490,9 @@ img { max-width:100%; height:auto; display:block; }
    ============================================ */
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* Six fines colonnes : une carte normale en prend deux (trois par
+       rangee), une carte large en prend trois (deux par rangee). */
+    grid-template-columns: repeat(6, 1fr);
     gap: 20px;
 }
 
@@ -504,6 +506,9 @@ img { max-width:100%; height:auto; display:block; }
     transition: border-color 0.3s, transform 0.2s;
     overflow: hidden;
 }
+
+.scard { grid-column: span 2; }
+.scard--wide { grid-column: span 3; }
 
 .scard:hover {
     border-color: rgba(207,138,46,0.25);
@@ -1663,6 +1668,7 @@ a.contact__item--phone:hover .contact__arrow {
 
     /* Layout */
     .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .scard, .scard--wide { grid-column: auto; }
     .about { grid-template-columns: 1fr; gap: 40px; }
     .about__stats { flex-direction: row; }
     .about__stats .stat { flex: 1; }
@@ -3306,4 +3312,333 @@ a.contact__item--phone:hover .contact__arrow {
 @media (max-width: 768px) {
     .article-title { font-size: 1.5rem; }
     .article-body { font-size: 1rem; }
+}
+
+/* ============================================
+   PAGES OUTILS (clonage-calculateur, prix-remplacement-ecran-tactile)
+   Partage entre les pages qui ont un outil de recherche, des blocs
+   "ce qu'on fait", une FAQ a deux niveaux et un bloc "nous joindre".
+   ============================================ */
+/* Une seule source d'espacement vertical : les blocs vides disparaissent
+   et ne laissent aucun trou. */
+.outil { padding: 64px 0 96px; }
+.outil > .wrap { display: flex; flex-direction: column; gap: 28px; }
+
+.outil__boite {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+}
+.outil__label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+.outil__champ {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-field);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    transition: border-color .2s, box-shadow .2s;
+}
+.outil__champ::placeholder { color: var(--text-muted); font-weight: 400; }
+.outil__champ:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+}
+.outil__filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.outil__filtres label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.outil__select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--bg-field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    cursor: pointer;
+}
+.outil__select:focus { outline: none; border-color: var(--accent); }
+.outil__astuce { margin-top: 16px; font-size: 0.86rem; color: var(--text-muted); }
+
+/* ---- La reponse ---- */
+.outil__reponse { display: none; border-radius: var(--radius); padding: 26px 28px; }
+.outil__reponse.oui, .outil__reponse.non { display: block; }
+.outil__reponse.oui { background: var(--accent-glow); border: 2px solid var(--accent); }
+.outil__reponse.non { background: var(--bg-card); border: 2px solid var(--border); }
+.outil__verdict {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+.outil__reponse.oui .outil__verdict { color: var(--accent); }
+.outil__verdict svg { width: 28px; height: 28px; flex-shrink: 0; }
+.outil__reponse p { margin: 4px 0; font-size: 0.98rem; }
+.outil__tel {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: .4px;
+}
+.outil__tel:hover { color: var(--accent-light); }
+
+/* ---- Les resultats ---- */
+.outil__resultats { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.outil__resultats:empty { display: none; }
+.outil__fiche {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    transition: border-color .2s, transform .2s;
+}
+.outil__fiche:hover { border-color: var(--accent); transform: translateY(-2px); }
+.outil__fiche-tete { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.outil__ref { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--text); }
+.outil__etiquette {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+.outil__marque { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+.outil__fiche-titre {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.outil__fonctions { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.outil__fonctions li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.92rem; line-height: 1.45; }
+.outil__fonctions svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 4px; color: var(--accent); }
+
+/* ---- La liste complete ---- */
+.outil__details {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+}
+.outil__details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--accent);
+    list-style: none;
+}
+.outil__details summary::-webkit-details-marker { display: none; }
+.outil__details summary::before { content: '+ '; font-weight: 800; }
+.outil__details[open] summary::before { content: '\2212 '; }
+.outil__defile { overflow-x: auto; margin-top: 18px; -webkit-overflow-scrolling: touch; }
+.outil__table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 760px; }
+.outil__table th, .outil__table td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+.outil__table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-elevated);
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.outil__table tbody tr:hover { background: var(--accent-glow); }
+
+/* ---- Ce qu'on fait : cartes posees sur une section claire ----
+   La section claire impose du texte fonce, donc les cartes doivent etre
+   claires elles aussi, sinon les titres disparaissent dans le fond. */
+.metier { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+.metier__bloc {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 30px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.metier__ic {
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--accent-glow);
+    border: 1px solid rgba(207,138,46,0.18);
+    color: var(--accent);
+    margin-bottom: 18px;
+}
+.metier__ic svg { width: 24px; height: 24px; }
+.metier__bloc h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+.metier__bloc p { font-size: 0.94rem; color: var(--text-dark-muted); line-height: 1.7; }
+
+/* ---- Nous joindre : coordonnees a gauche, boutons a droite.
+   La section est claire, donc le panneau l'est aussi : sinon les deux
+   sections sombres qui se suivent n'ont plus de frontiere. ---- */
+.outil__cta {
+    padding: 30px 36px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.outil__cta-infos { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.outil__cta-ligne {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: var(--text-dark-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+.outil__cta-ligne svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+.outil__cta-actions { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+.outil__cta-actions .btn { padding: 16px 30px; font-size: 0.95rem; }
+.outil__cta-actions .btn svg { width: 19px; height: 19px; }
+
+
+/* ---- Foire aux questions : deux niveaux. Le groupe se deplie, puis la
+   question. Tout est ferme au depart pour que la section reste courte. ---- */
+.faq__bloc {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    transition: border-color .2s;
+}
+.faq__bloc:hover, .faq__bloc[open] { border-color: rgba(207,138,46,0.35); }
+.faq__bloc > summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 56px 20px 24px;
+}
+.faq__bloc > summary::-webkit-details-marker { display: none; }
+.faq__bloc > summary::after {
+    content: '';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -7px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform .2s;
+}
+.faq__bloc[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq__bloc[open] > summary { border-bottom: 1px solid var(--border); }
+.faq__nom { flex: 1; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.faq__compte {
+    flex-shrink: 0;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.faq__compte b { color: var(--accent); font-weight: 800; }
+.faq__corps { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+
+.faq__item {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    transition: border-color .2s;
+}
+.faq__item[open], .faq__item:hover { border-color: rgba(207,138,46,0.35); }
+.faq__item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 15px 48px 15px 18px;
+    position: relative;
+    font-size: 0.97rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+    content: '';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -6px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform .2s;
+}
+.faq__item[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq__item p {
+    padding: 0 18px 17px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .faq__bloc > summary { padding: 17px 44px 17px 18px; gap: 12px; }
+    .faq__bloc > summary::after { right: 18px; }
+    .faq__nom { font-size: 1rem; }
+    .faq__compte { font-size: 0.7rem; }
+    .faq__corps { padding: 12px; }
+    .faq__item summary { padding: 14px 40px 14px 15px; font-size: 0.93rem; }
+    .faq__item summary::after { right: 15px; }
+    .faq__item p { padding: 0 15px 15px; font-size: 0.9rem; }
+    .outil { padding: 44px 0 64px; }
+    .outil > .wrap { gap: 20px; }
+    .outil__boite { padding: 22px 18px; }
+    .outil__champ { font-size: 1.15rem; }
+    .outil__filtres { grid-template-columns: 1fr; gap: 14px; }
+    .outil__resultats { grid-template-columns: 1fr; }
+    .outil__reponse { padding: 20px; }
+    .outil__verdict { font-size: 1.08rem; }
+    .outil__details { padding: 16px; }
+    .metier__bloc { padding: 24px 22px; }
+    .outil__cta { padding: 24px 20px; gap: 22px; align-items: stretch; }
+    .outil__cta-infos { flex: 0 1 auto; }
+    .outil__cta-actions { width: 100%; }
+    .outil__cta-actions .btn { width: 100%; justify-content: center; }
 }

@@ -92,7 +92,7 @@
                 <p data-fr="Vous cherchez un endroit fiable et honnête pour la réparation et l'entretien de votre véhicule ? Vous avez trouvé." data-en="Looking for a reliable and honest place for the repair and maintenance of your vehicle? You've found it.">Vous cherchez un endroit fiable et honnête pour la réparation et l'entretien de votre véhicule ? Vous avez trouvé.</p>
             </div>
 
-            <!-- Services Grid - 6 cards (expand fullwidth) -->
+            <!-- Services Grid - featured + 6 cards, then 2 wide cards (expand fullwidth) -->
             <div class="services-grid" id="services-grid">
 
                 <div class="scard scard--featured expanded reveal">
@@ -262,6 +262,60 @@
                             <a href="clonage-calculateur-quebec.html" target="_blank" rel="noopener" class="btn btn--primary">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
                                 <span data-fr="Vérifier mon calculateur" data-en="Check my ECU">Vérifier mon calculateur</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scard scard--wide reveal">
+                    <div class="scard__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="5"/><path d="M7.5 7.2c2.8-1.1 6.2-1.1 9 0"/><rect x="8.5" y="9.5" width="7" height="5" rx="1"/><path d="M8 18.4c2.6.8 5.4.8 8 0"/></svg>
+                    </div>
+                    <h3 data-fr="Réparation de toit ouvrant" data-en="Sunroof Repair">Réparation de toit ouvrant</h3>
+                    <p data-fr="Votre toit ouvrant ou cabriolet ne s'ouvre plus, s'arrête à mi-course ou laisse entrer l'eau? On répare ce qui le fait bouger : pompe, moteur, cylindres hydrauliques, capteurs et verrous." data-en="Your sunroof or convertible top won't open, stops halfway or lets water in? We repair what makes it move: pump, motor, hydraulic cylinders, sensors and latches.">Votre toit ouvrant ou cabriolet ne s'ouvre plus, s'arrête à mi-course ou laisse entrer l'eau? On répare ce qui le fait bouger : pompe, moteur, cylindres hydrauliques, capteurs et verrous.</p>
+                    <button class="scard__more" onclick="toggleService(this.parentElement)" data-fr="Détails" data-en="Details">Détails <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <button class="scard__close" onclick="event.stopPropagation(); toggleService(this.closest('.scard'))" aria-label="Fermer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                    <div class="scard__details">
+                        <span class="scard__details-title" data-fr="Services offerts :" data-en="Services offered:">Services offerts :</span>
+                        <ul class="scard__list">
+                            <li data-fr="Toit qui ne s'ouvre plus ou s'arrête à mi-course" data-en="Roof that won't open or stops halfway">Toit qui ne s'ouvre plus ou s'arrête à mi-course</li>
+                            <li data-fr="Diagnostic de la séquence d'ouverture et de fermeture" data-en="Opening and closing sequence diagnostics">Diagnostic de la séquence d'ouverture et de fermeture</li>
+                            <li data-fr="Pompe, cylindres et boyaux hydrauliques" data-en="Hydraulic pump, cylinders and hoses">Pompe, cylindres et boyaux hydrauliques</li>
+                            <li data-fr="Moteur du toit" data-en="Roof motor">Moteur du toit</li>
+                            <li data-fr="Capteurs et verrous" data-en="Sensors and latches">Capteurs et verrous</li>
+                            <li data-fr="Fuites d'eau et inspection des drains" data-en="Water leaks and drain inspection">Fuites d'eau et inspection des drains</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scard scard--wide reveal">
+                    <div class="scard__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><circle cx="14" cy="10.5" r="1.4"/><path d="M10.6 10.5a3.4 3.4 0 0 1 6.8 0"/><path d="M8 20.5h8M12 17v3.5"/></svg>
+                    </div>
+                    <h3 data-fr="Remplacement d'écran tactile" data-en="Touchscreen Replacement">Remplacement d'écran tactile</h3>
+                    <p data-fr="Écran central qui reste noir, qui ne répond plus ou qui appuie tout seul? On remplace la vitre tactile ou l'écran complet, selon ce qui est brisé. Nos prix approximatifs sont affichés pour plus de 60 écrans." data-en="Center screen staying black, not responding or pressing itself? We replace the touch glass or the complete screen, depending on what is broken. Our approximate prices are listed for more than 60 screens.">Écran central qui reste noir, qui ne répond plus ou qui appuie tout seul? On remplace la vitre tactile ou l'écran complet, selon ce qui est brisé. Nos prix approximatifs sont affichés pour plus de 60 écrans.</p>
+                    <button class="scard__more" onclick="toggleService(this.parentElement)" data-fr="Détails" data-en="Details">Détails <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <button class="scard__close" onclick="event.stopPropagation(); toggleService(this.closest('.scard'))" aria-label="Fermer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                    <div class="scard__details">
+                        <p class="scard__details-text" data-fr="Sur les véhicules d'aujourd'hui, l'écran tactile central, c'est le centre de commande : navigation, musique, caméra de recul, et souvent même le chauffage et la climatisation. Quand il lâche, vous perdez l'accès à des fonctions essentielles. On commence par un diagnostic pour trouver la composante en cause, puis on remplace seulement ce qui est défectueux." data-en="On today's vehicles, the center touchscreen is the command center: navigation, music, backup camera, and often even heating and air conditioning. When it fails, you lose access to essential functions. We start with a diagnostic to find the faulty component, then replace only what is defective.">Sur les véhicules d'aujourd'hui, l'écran tactile central, c'est le centre de commande : navigation, musique, caméra de recul, et souvent même le chauffage et la climatisation. Quand il lâche, vous perdez l'accès à des fonctions essentielles. On commence par un diagnostic pour trouver la composante en cause, puis on remplace seulement ce qui est défectueux.</p>
+                        <span class="scard__details-title" data-fr="Incluant :" data-en="Including:">Incluant :</span>
+                        <ul class="scard__list">
+                            <li data-fr="Remplacement de la vitre tactile seulement (digitizer)" data-en="Touch glass only replacement (digitizer)">Remplacement de la vitre tactile seulement (digitizer)</li>
+                            <li data-fr="Remplacement de l'écran complet (LCD + tactile)" data-en="Complete screen replacement (LCD + touch)">Remplacement de l'écran complet (LCD + tactile)</li>
+                            <li data-fr="Écran noir, fissuré ou qui scintille" data-en="Black, cracked or flickering screen">Écran noir, fissuré ou qui scintille</li>
+                            <li data-fr="Touches fantômes et zones mortes" data-en="Ghost touches and dead zones">Touches fantômes et zones mortes</li>
+                            <li data-fr="Écrans de tableau de bord et écrans arrière de divertissement" data-en="Instrument cluster screens and rear entertainment screens">Écrans de tableau de bord et écrans arrière de divertissement</li>
+                            <li data-fr="Vérification complète après la pose : caméra de recul, commandes au volant, climatisation" data-en="Full check after installation: backup camera, steering wheel controls, air conditioning">Vérification complète après la pose : caméra de recul, commandes au volant, climatisation</li>
+                        </ul>
+                        <div class="scard__cta">
+                            <p data-fr="Votre écran est-il dans notre liste? Trouvez le prix approximatif pour votre véhicule en quelques clics." data-en="Is your screen on our list? Find the approximate price for your vehicle in a few clicks.">Votre écran est-il dans notre liste? Trouvez le prix approximatif pour votre véhicule en quelques clics.</p>
+                            <a href="prix-remplacement-ecran-tactile-quebec.html" target="_blank" rel="noopener" class="btn btn--primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                                <span data-fr="Voir les prix" data-en="See the prices">Voir les prix</span>
                             </a>
                         </div>
                     </div>

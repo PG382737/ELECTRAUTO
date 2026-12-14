@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remplacement d'écran tactile à Québec : prix approximatifs | Électr'auto</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://electrautoquebec.com/prix-remplacement-ecran-tactile-quebec">
+    <meta name="description" content="Votre écran tactile ne répond plus, reste noir ou s'active tout seul? Voyez le prix approximatif du remplacement de votre écran tactile selon votre véhicule, chez Électr'auto à Québec.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Remplacement d'écran tactile à Québec : prix approximatifs">
+    <meta property="og:description" content="Choisissez votre véhicule et voyez tout de suite le prix approximatif pour remplacer la vitre tactile ou l'écran complet.">
+    <meta property="og:url" content="https://electrautoquebec.com/prix-remplacement-ecran-tactile-quebec">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:site_name" content="Électr'auto Québec">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="css/v2.css">
+    <style>
+/* Le gros du style (outil, blocs, FAQ, nous joindre) est partage dans
+   css/v2.css, section PAGES OUTILS. Ici : ce qui est propre aux ecrans. */
+
+/* La recherche cache des lignes avec l'attribut hidden : il doit gagner
+   sur les display poses plus bas (lignes en cartes sur telephone, etc.). */
+.outil [hidden] { display: none !important; }
+
+/* ---- Avis : prix approximatifs ---- */
+.ecran__avis {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 18px 22px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(207,138,46,0.35);
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+.ecran__avis svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; color: var(--accent); }
+.ecran__avis strong { color: var(--accent); }
+
+/* ---- Selecteur etape par etape ---- */
+.ecran__intro { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 22px; }
+.ecran__etapes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ecran__etape--large { grid-column: 1 / -1; }
+.ecran__etapes label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.ecran__etapes label b { color: var(--accent); margin-right: 3px; }
+.outil__select:disabled { opacity: 0.45; cursor: not-allowed; }
+.ecran__note {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+.ecran__note.show { display: block; }
+.ecran__note strong { color: var(--text); }
+.ecran__lien {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+}
+.ecran__lien:hover { color: var(--accent-light); }
+
+/* ---- La carte du resultat ----
+   Tout est prefixe par .ecran__resultat pour passer devant la regle
+   generale .outil__reponse p du style partage. */
+.ecran__resultat.oui { display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: start; }
+.ecran__resultat p { color: var(--text-muted); }
+.ecran__resultat .ecran__kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+}
+.ecran__resultat .ecran__nom {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--text);
+    margin: 0 0 6px;
+}
+.ecran__cote { text-align: right; }
+.ecran__resultat .ecran__prix {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--accent);
+    white-space: nowrap;
+    margin: 0 0 6px;
+}
+.ecran__resultat .ecran__prix--texte { font-size: 1.15rem; white-space: normal; }
+.ecran__resultat .ecran__taxes { font-size: 0.86rem; }
+.ecran__resultat .ecran__dispo { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+.ecran__resultat .ecran__dispo.ok { color: #4ade80; }
+.ecran__resultat .ecran__dispo.rupture { color: #f0a35e; }
+[data-theme="light"] .ecran__resultat .ecran__dispo.ok { color: #15803d; }
+[data-theme="light"] .ecran__resultat .ecran__dispo.rupture { color: #b45309; }
+.ecran__resultat .ecran__cond {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(207,138,46,0.25);
+    font-size: 0.86rem;
+}
+
+/* ---- Faire confirmer le prix ---- */
+.ecran__demande { display: none; }
+.ecran__demande.show { display: block; }
+.ecran__demande h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.ecran__demande-intro { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 22px; }
+.ecran__consent {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    cursor: pointer;
+    margin: 4px 0 8px;
+}
+.ecran__consent input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); }
+.ecran__loi25 { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 20px 30px; }
+.ecran__loi25 a { color: var(--accent); }
+.ecran__merci { display: none; padding: 24px 12px; }
+.ecran__merci.show { display: flex; }
+.ecran__merci p { color: var(--text-muted); max-width: 520px; }
+
+/* ---- La liste des prix ---- */
+.ecran__compte {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+.ecran__compte strong { color: var(--text); }
+.ecran__compte .ecran__lien { margin-top: 0; }
+.ecran__groupes { display: flex; flex-direction: column; gap: 26px; }
+.ecran__groupe h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.ecran__groupe h3::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.ecran__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+.ecran__table th, .ecran__table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+.ecran__table thead th {
+    background: var(--bg-elevated);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.ecran__table tbody tr:last-child td { border-bottom: none; }
+.ecran__table tbody tr:hover { background: var(--accent-glow); }
+.ecran__table .prix { width: 1%; text-align: right; white-space: nowrap; font-weight: 700; }
+.ecran__table td.prix--atelier { color: var(--accent); }
+.ecran__table td.prix--vide { color: var(--text-muted); font-weight: 400; }
+.ecran__rupture { font-size: 0.86rem; color: var(--text-muted); }
+.outil__details ul { margin: 16px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.outil__details li { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ---- Ce qu'on fait : listes et echelle de cout (section claire) ---- */
+.metier__liste { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.metier__liste li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--text-dark-muted);
+}
+.metier__liste li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.ecran__echelle {
+    margin-top: 22px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.ecran__echelle h3 { font-size: 1.08rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+.ecran__echelle p { font-size: 0.94rem; line-height: 1.7; color: var(--text-dark-muted); }
+.ecran__paliers { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+.ecran__palier {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(207,138,46,0.3);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.ecran__fleche { color: var(--accent); font-weight: 800; }
+
+@media (max-width: 768px) {
+    .ecran__etapes { grid-template-columns: 1fr; gap: 14px; }
+    .ecran__resultat.oui { grid-template-columns: 1fr; }
+    .ecran__cote { text-align: left; margin-top: 8px; }
+    .ecran__echelle { padding: 22px; }
+    .ecran__paliers { flex-direction: column; align-items: flex-start; }
+    .ecran__fleche { transform: rotate(90deg); margin-left: 18px; }
+}
+/* Sur un telephone, chaque ligne de prix devient une petite carte :
+   pas de defilement horizontal. */
+@media (max-width: 640px) {
+    .ecran__table, .ecran__table tbody, .ecran__table tr, .ecran__table td { display: block; width: 100%; }
+    .ecran__table thead { display: none; }
+    .ecran__table { background: transparent; border: none; border-radius: 0; overflow: visible; }
+    .ecran__table tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-bottom: 10px;
+        overflow: hidden;
+    }
+    .ecran__table td { padding: 10px 16px; }
+    .ecran__table tbody tr:last-child td { border-bottom: 1px solid var(--border); }
+    .ecran__table tr td:last-child { border-bottom: none !important; }
+    .ecran__table td:first-child { font-weight: 600; }
+    .ecran__table .prix { display: flex; justify-content: space-between; gap: 16px; width: 100%; text-align: right; white-space: normal; }
+    .ecran__table .prix::before { content: attr(data-label); font-weight: 600; font-size: 0.82rem; color: var(--text-muted); text-align: left; }
+}
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Remplacement d'écran tactile automobile",
+      "serviceType": "Remplacement d'écran tactile et de vitre tactile (digitizer)",
+      "areaServed": { "@type": "City", "name": "Québec" },
+      "provider": {
+        "@type": "AutoRepair",
+        "name": "Électr'auto Québec",
+        "telephone": "+1-418-666-9769",
+        "url": "https://electrautoquebec.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2485, boul. Wilfrid-Hamel",
+          "addressLocality": "Québec",
+          "addressRegion": "QC",
+          "postalCode": "G1P 2H9",
+          "addressCountry": "CA"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "C'est quoi un digitizer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la vitre tactile devant l'affichage de votre écran. Quand elle est fissurée, délaminée ou qu'elle appuie toute seule, on peut souvent la remplacer sans changer tout l'écran."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tactile seulement ou écran complet : comment savoir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ça dépend de ce qui est brisé. Si l'image est belle mais que le tactile ne répond plus, on remplace seulement la partie tactile. Si l'image est brisée, noire ou qu'elle scintille, on remplace l'écran au complet. C'est le diagnostic qui le détermine : vous ne payez que ce qui est vraiment à remplacer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Est-ce que je peux démonter l'écran moi-même?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On vous le déconseille. Les nappes et les connecteurs derrière l'écran sont fragiles, et un mauvais branchement peut endommager le module. Et ne continuez pas à utiliser un écran fissuré : en plus du risque de coupure, le tactile peut déclencher des fonctions tout seul."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Est-ce que je peux attendre avant de faire réparer mon écran?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mieux vaut le faire vérifier dès le premier signe. Sur plusieurs véhicules, le chauffage, la climatisation et la caméra de recul passent par l'écran tactile : un écran mort, c'est aussi rouler sans caméra de recul et sans pouvoir régler le chauffage. Une touche fantôme peut aussi changer vos réglages pendant que vous roulez, et un écran qui ne répond plus peut cacher un problème de module."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi faire remplacer mon écran chez Électr'auto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'électricité et l'électronique automobile, c'est notre spécialité depuis plus de 20 ans. On travaille avec des outils de diagnostic et de réparation de dernière génération, on vous remet un devis détaillé avant toute intervention, et nos réparations sont garanties."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment le prix est-il calculé?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le prix comprend la pièce de remplacement neuve et la main-d'œuvre pour retirer le module, remplacer l'écran et tout réinstaller. Il est approximatif et peut varier selon le modèle exact de votre véhicule et le taux de change. Le prix final est confirmé par soumission écrite, après le diagnostic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le diagnostic est-il inclus dans le prix affiché?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le diagnostic est facturé séparément, et les taxes s'ajoutent au prix affiché. Aucun travail n'est commencé sans votre approbation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si la pièce est en rupture de stock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Certaines pièces sont en rupture chez notre fournisseur : elles sont marquées d'un astérisque dans la liste. Si c'est le cas au moment de commander, on vous avise du prix et du délai avant de commander, et vous pouvez annuler."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mon modèle n'est pas dans la liste, qu'est-ce que je fais?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appelez-nous au 1.418.666.9769 pour une soumission. Dites-nous l'année, la marque et le modèle de votre véhicule, et ce que fait votre écran : on vous revient avec un prix."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__brand">
+                ELECTR<span class="o">&#8217;</span>AUTO
+            </a>
+            <ul class="nav__links" id="nav-links">
+                <li><a href="index.html#hero" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                <li><a href="index.html#services" data-fr="Services" data-en="Services">Services</a></li>
+                <li><a href="index.html#about" data-fr="À Propos" data-en="About">À Propos</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li class="nav__links--mobile-only"><a href="rendez-vous.html" data-fr="Rendez-vous" data-en="Appointment">Rendez-vous</a></li>
+                <li class="nav__links--mobile-only"><a href="index.html#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+                <li class="nav__theme-menu">
+                    <div class="theme-toggle" id="theme-toggle-menu" role="switch" aria-label="Changer le thème">
+                        <span class="theme-toggle__opt theme-toggle__opt--sun">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        </span>
+                        <span class="theme-toggle__opt theme-toggle__opt--moon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav__actions">
+                <a href="rendez-vous.html" class="nav__shortcut" data-fr="Rendez-vous" data-en="Appointment">Rendez-vous</a>
+                <a href="index.html#contact" class="nav__shortcut" data-fr="Contact" data-en="Contact">Contact</a>
+                <div class="theme-toggle" id="theme-toggle" role="switch" aria-label="Changer le thème">
+                    <span class="theme-toggle__opt theme-toggle__opt--sun">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </span>
+                    <span class="theme-toggle__opt theme-toggle__opt--moon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </span>
+                </div>
+                <div class="lang" role="group">
+                    <button class="lang__btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+                    <button class="lang__btn" id="btn-en" onclick="setLang('en')">EN</button>
+                </div>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== EN-TÊTE ========== -->
+    <section class="appt-hero appt-hero--wide">
+        <div class="appt-hero__bg"></div>
+        <div class="wrap">
+            <span class="section__tag" data-fr="Remplacement d'écran tactile" data-en="Touchscreen replacement">Remplacement d'écran tactile</span>
+            <h1 data-fr="Combien coûte le remplacement de votre écran tactile?" data-en="How much does it cost to replace your touchscreen?">Combien coûte le remplacement de votre écran tactile?</h1>
+            <p class="appt-hero__desc" data-fr="Votre écran ne répond plus, appuie tout seul, a des zones mortes ou est devenu noir? Choisissez votre véhicule et voyez tout de suite le prix approximatif, pour la vitre tactile seulement (le digitizer) ou pour l'écran complet." data-en="Your screen no longer responds, presses itself, has dead zones or went black? Pick your vehicle and see the approximate price right away, for the touch glass only (the digitizer) or for the complete screen.">Votre écran ne répond plus, appuie tout seul, a des zones mortes ou est devenu noir? Choisissez votre véhicule et voyez tout de suite le prix approximatif, pour la vitre tactile seulement (le digitizer) ou pour l'écran complet.</p>
+        </div>
+    </section>
+
+    <!-- ========== OUTIL ========== -->
+    <main class="section section--dark outil">
+        <div class="wrap">
+
+            <div class="ecran__avis">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <p><strong data-fr="Prix approximatifs, avant taxes." data-en="Approximate prices, before taxes.">Prix approximatifs, avant taxes.</strong> <span data-fr="Les taxes et le diagnostic ne sont pas inclus. Les prix peuvent changer sans préavis et la disponibilité des pièces n'est pas garantie. Le prix final est confirmé par soumission écrite, après le diagnostic de votre véhicule." data-en="Taxes and the diagnostic are not included. Prices may change without notice and parts availability is not guaranteed. The final price is confirmed by written quote, after your vehicle has been diagnosed.">Les taxes et le diagnostic ne sont pas inclus. Les prix peuvent changer sans préavis et la disponibilité des pièces n'est pas garantie. Le prix final est confirmé par soumission écrite, après le diagnostic de votre véhicule.</span></p>
+            </div>
+
+            <!-- Selecteur etape par etape -->
+            <div class="outil__boite">
+                <span class="outil__label" data-fr="Trouvez votre écran en quelques étapes" data-en="Find your screen in a few steps">Trouvez votre écran en quelques étapes</span>
+                <p class="ecran__intro" data-fr="Choisissez votre véhicule, étape par étape, et on vous montre le prix approximatif de votre écran." data-en="Pick your vehicle, step by step, and we will show you the approximate price of your screen.">Choisissez votre véhicule, étape par étape, et on vous montre le prix approximatif de votre écran.</p>
+                <div class="ecran__etapes">
+                    <div>
+                        <label for="s-marque"><b>1.</b> <span data-fr="Marque du véhicule" data-en="Vehicle make">Marque du véhicule</span></label>
+                        <select id="s-marque" class="outil__select"></select>
+                    </div>
+                    <div>
+                        <label for="s-modele"><b>2.</b> <span data-fr="Modèle" data-en="Model">Modèle</span></label>
+                        <select id="s-modele" class="outil__select" disabled></select>
+                    </div>
+                    <div>
+                        <label for="s-annee"><b>3.</b> <span data-fr="Année" data-en="Year">Année</span></label>
+                        <select id="s-annee" class="outil__select" disabled></select>
+                    </div>
+                    <div>
+                        <label for="s-type"><b>4.</b> <span data-fr="Type d'écran" data-en="Screen type">Type d'écran</span></label>
+                        <select id="s-type" class="outil__select" disabled></select>
+                    </div>
+                    <div class="ecran__etape--large">
+                        <label for="s-ecran"><b>5.</b> <span data-fr="Écran" data-en="Screen">Écran</span></label>
+                        <select id="s-ecran" class="outil__select" disabled></select>
+                    </div>
+                </div>
+                <p class="ecran__note" id="s-note-marque"><strong data-fr="Vous ne connaissez pas la marque?" data-en="Not sure of the make?">Vous ne connaissez pas la marque?</strong> <span data-fr="Appelez-nous au 1.418.666.9769 pour une soumission." data-en="Call us at 1.418.666.9769 for a quote.">Appelez-nous au 1.418.666.9769 pour une soumission.</span></p>
+                <p class="ecran__note" id="s-note-modele"><strong data-fr="Votre modèle n'est pas dans la liste?" data-en="Your model is not on the list?">Votre modèle n'est pas dans la liste?</strong> <span data-fr="Appelez-nous au 1.418.666.9769. Dites-nous l'année, la marque et le modèle de votre véhicule, et ce que fait votre écran : on vous revient avec un prix. En attendant, voici les écrans qu'on connaît pour cette marque." data-en="Call us at 1.418.666.9769. Tell us your vehicle's year, make and model, and what your screen is doing: we will get back to you with a price. Meanwhile, here are the screens we know for this make.">Appelez-nous au 1.418.666.9769. Dites-nous l'année, la marque et le modèle de votre véhicule, et ce que fait votre écran : on vous revient avec un prix. En attendant, voici les écrans qu'on connaît pour cette marque.</span></p>
+                <button type="button" class="ecran__lien" id="s-reset" data-fr="Recommencer" data-en="Start over">Recommencer</button>
+            </div>
+
+            <div class="outil__reponse ecran__resultat" id="s-resultat" aria-live="polite"></div>
+
+            <!-- Faire confirmer le prix -->
+            <div class="outil__boite ecran__demande" id="s-demande">
+                <form id="ecran-form" novalidate>
+                    <h3 data-fr="Faire confirmer ce prix" data-en="Get this price confirmed">Faire confirmer ce prix</h3>
+                    <p class="ecran__demande-intro" data-fr="Laissez vos coordonnées : on vous confirme le prix et la disponibilité par courriel." data-en="Leave your contact details: we will confirm the price and availability by email.">Laissez vos coordonnées : on vous confirme le prix et la disponibilité par courriel.</p>
+                    <div class="field-row">
+                        <div class="field">
+                            <input type="text" id="d-nom" required placeholder=" " maxlength="80" autocomplete="name">
+                            <label for="d-nom" data-fr="Votre nom" data-en="Your name">Votre nom</label>
+                        </div>
+                        <div class="field">
+                            <input type="tel" id="d-tel" name="phone" required placeholder=" " maxlength="14" autocomplete="tel">
+                            <label for="d-tel" data-fr="Téléphone" data-en="Phone">Téléphone</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <input type="email" id="d-courriel" required placeholder=" " maxlength="120" autocomplete="email">
+                        <label for="d-courriel" data-fr="Courriel" data-en="Email">Courriel</label>
+                    </div>
+                    <label class="ecran__consent">
+                        <input type="checkbox" id="d-consent">
+                        <span data-fr="J'accepte que mes coordonnées soient utilisées uniquement pour me faire parvenir mon estimé et me contacter à ce sujet." data-en="I agree that my contact details will be used only to send me my estimate and contact me about it.">J'accepte que mes coordonnées soient utilisées uniquement pour me faire parvenir mon estimé et me contacter à ce sujet.</span>
+                    </label>
+                    <p class="ecran__loi25" data-fr="Vos coordonnées ne sont jamais partagées avec d'autres entreprises. Vous pouvez demander de les corriger ou de les supprimer en écrivant à &lt;a href=&quot;mailto:info@electrautoquebec.com&quot;&gt;info@electrautoquebec.com&lt;/a&gt;." data-en="Your contact details are never shared with other businesses. You can ask us to correct or delete them by writing to &lt;a href=&quot;mailto:info@electrautoquebec.com&quot;&gt;info@electrautoquebec.com&lt;/a&gt;.">Vos coordonnées ne sont jamais partagées avec d'autres entreprises. Vous pouvez demander de les corriger ou de les supprimer en écrivant à <a href="mailto:info@electrautoquebec.com">info@electrautoquebec.com</a>.</p>
+                    <button type="submit" class="btn btn--primary btn--full" id="d-envoyer" data-fr="Envoyer ma demande" data-en="Send my request">Envoyer ma demande</button>
+                    <div class="form-status" id="d-statut" role="alert"></div>
+                </form>
+                <div class="form-success ecran__merci" id="d-merci">
+                    <div class="form-success__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 16 10"/></svg></div>
+                    <h3 data-fr="Demande envoyée!" data-en="Request sent!">Demande envoyée!</h3>
+                    <p data-fr="Merci! On vous confirme le prix et la disponibilité par courriel dans les plus brefs délais." data-en="Thank you! We will confirm the price and availability by email as soon as possible.">Merci! On vous confirme le prix et la disponibilité par courriel dans les plus brefs délais.</p>
+                </div>
+            </div>
+
+            <!-- La liste complete -->
+            <div class="outil__boite">
+                <label class="outil__label" for="q" data-fr="Ou cherchez dans tous nos prix" data-en="Or search all our prices">Ou cherchez dans tous nos prix</label>
+                <input id="q" class="outil__champ" type="text" autocomplete="off" spellcheck="false"
+                       placeholder="ex. : Silverado, Civic, Sync 4, Uconnect, 8 po"
+                       data-ph-fr="ex. : Silverado, Civic, Sync 4, Uconnect, 8 po"
+                       data-ph-en="e.g.: Silverado, Civic, Sync 4, Uconnect, 8 in">
+                <div class="outil__filtres">
+                    <div>
+                        <label for="fmarque" data-fr="Marque du véhicule" data-en="Vehicle make">Marque du véhicule</label>
+                        <select id="fmarque" class="outil__select">
+                            <option value="" data-fr="Toutes les marques" data-en="All makes">Toutes les marques</option>
+                            <option value="acura">Acura</option>
+                            <option value="buick">Buick</option>
+                            <option value="cadillac">Cadillac</option>
+                            <option value="chevrolet">Chevrolet</option>
+                            <option value="chrysler">Chrysler</option>
+                            <option value="dodge">Dodge</option>
+                            <option value="ford">Ford</option>
+                            <option value="gmc">GMC</option>
+                            <option value="honda">Honda</option>
+                            <option value="hyundai">Hyundai</option>
+                            <option value="jeep">Jeep</option>
+                            <option value="kia">Kia</option>
+                            <option value="lexus">Lexus</option>
+                            <option value="lincoln">Lincoln</option>
+                            <option value="mazda">Mazda</option>
+                            <option value="mitsubishi">Mitsubishi</option>
+                            <option value="nissan">Nissan</option>
+                            <option value="ram">Ram</option>
+                            <option value="subaru">Subaru</option>
+                            <option value="tesla">Tesla</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="volkswagen">Volkswagen</option>
+                            <option value="volvo">Volvo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ftaille" data-fr="Grandeur d'écran" data-en="Screen size">Grandeur d'écran</label>
+                        <select id="ftaille" class="outil__select">
+                            <option value="" data-fr="Toutes les grandeurs" data-en="All sizes">Toutes les grandeurs</option>
+                            <option value="6.1" data-fr="6,1 po" data-en="6.1 in">6,1 po</option>
+                            <option value="6.5" data-fr="6,5 po" data-en="6.5 in">6,5 po</option>
+                            <option value="7" data-fr="7 po" data-en="7 in">7 po</option>
+                            <option value="7.3" data-fr="7,3 po" data-en="7.3 in">7,3 po</option>
+                            <option value="8" data-fr="8 po" data-en="8 in">8 po</option>
+                            <option value="8.4" data-fr="8,4 po" data-en="8.4 in">8,4 po</option>
+                            <option value="9.1" data-fr="9,1 po" data-en="9.1 in">9,1 po</option>
+                            <option value="10.1" data-fr="10,1 po" data-en="10.1 in">10,1 po</option>
+                            <option value="10.2" data-fr="10,2 po" data-en="10.2 in">10,2 po</option>
+                            <option value="12" data-fr="12 po" data-en="12 in">12 po</option>
+                            <option value="12.3" data-fr="12,3 po" data-en="12.3 in">12,3 po</option>
+                            <option value="12.6" data-fr="12,6 po" data-en="12.6 in">12,6 po</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="outil__astuce" data-fr="Les prix incluent la pièce et la main-d'œuvre, avant taxes. Un tiret « — » veut dire que cette option n'est pas offerte pour ce véhicule. Le choix entre la vitre tactile seulement et l'écran complet s'applique à l'écran tactile central seulement." data-en="Prices include the part and labour, before taxes. A dash “—” means the option is not offered for that vehicle. The choice between the touch glass only and the complete screen applies to the center touchscreen only.">Les prix incluent la pièce et la main-d'œuvre, avant taxes. Un tiret « — » veut dire que cette option n'est pas offerte pour ce véhicule. Le choix entre la vitre tactile seulement et l'écran complet s'applique à l'écran tactile central seulement.</p>
+                <div class="ecran__compte">
+                    <span id="compte"></span>
+                    <button type="button" class="ecran__lien" id="reset" data-fr="Réinitialiser la recherche" data-en="Reset the search">Réinitialiser la recherche</button>
+                </div>
+            </div>
+
+            <div class="outil__reponse non" id="aucun" hidden>
+                <div class="outil__verdict">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a2.8 2.8 0 1 1 3.8 2.6c-.7.3-1 .9-1 1.6v.3"/><path d="M12 17.2h.01"/></svg>
+                    <span data-fr="Aucun écran trouvé" data-en="No screen found">Aucun écran trouvé</span>
+                </div>
+                <p data-fr="Vérifiez l'orthographe ou élargissez la recherche. Votre écran n'est pas là? Appelez-nous au 1.418.666.9769 pour une soumission : on vous revient avec un prix." data-en="Check the spelling or widen your search. Your screen isn't here? Call us at 1.418.666.9769 for a quote: we will get back to you with a price.">Vérifiez l'orthographe ou élargissez la recherche. Votre écran n'est pas là? Appelez-nous au 1.418.666.9769 pour une soumission : on vous revient avec un prix.</p>
+            </div>
+
+            <div class="ecran__groupes">
+                <div class="ecran__groupe" data-brands="cadillac">
+                    <h3>Cadillac</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="cadillac" data-size="" data-q="cue basic, 2013-2020 cue basic, 2013-2020 cadillac cadillac"><td>CUE Basic, 2013-2020</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="711 $" data-en="$711">711 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="cadillac" data-size="" data-q="cue premium, 2013-2020 cue premium, 2013-2020 cadillac cadillac"><td>CUE Premium, 2013-2020</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="838 $" data-en="$838">838 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="cadillac" data-size="" data-q="cue xt5 / xt6, 2017-2022 cue xt5 / xt6, 2017-2022 cadillac cadillac"><td>CUE XT5 / XT6, 2017-2022</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="1 034 $" data-en="$1,034">1 034 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="chevrolet,gmc,buick">
+                    <h3 data-fr="Chevrolet, GMC et Buick" data-en="Chevrolet, GMC and Buick">Chevrolet, GMC et Buick</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="chevrolet,gmc" data-size="8" data-q="mylink 8 po — silverado, sierra, tahoe, yukon, suburban, colorado, canyon, acadia mylink 8 in — silverado, sierra, tahoe, yukon, suburban, colorado, canyon, acadia chevrolet, gmc et buick chevrolet gmc"><td data-fr="MyLink 8 po — Silverado, Sierra, Tahoe, Yukon, Suburban, Colorado, Canyon, Acadia" data-en="MyLink 8 in — Silverado, Sierra, Tahoe, Yukon, Suburban, Colorado, Canyon, Acadia">MyLink 8 po — Silverado, Sierra, Tahoe, Yukon, Suburban, Colorado, Canyon, Acadia</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="744 $" data-en="$744">744 $</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 058 $" data-en="$1,058">1 058 $</td></tr>
+                            <tr data-brands="chevrolet" data-size="7" data-q="mylink 7 po — trax, sonic, spark, 2012-2016 mylink 7 in — trax, sonic, spark, 2012-2016 chevrolet, gmc et buick chevrolet"><td data-fr="MyLink 7 po — Trax, Sonic, Spark, 2012-2016" data-en="MyLink 7 in — Trax, Sonic, Spark, 2012-2016">MyLink 7 po — Trax, Sonic, Spark, 2012-2016</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="chevrolet" data-size="8" data-q="traverse 8 po, 2018-2021 traverse 8 in, 2018-2021 chevrolet, gmc et buick chevrolet"><td data-fr="Traverse 8 po, 2018-2021" data-en="Traverse 8 in, 2018-2021">Traverse 8 po, 2018-2021</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="1 034 $" data-en="$1,034">1 034 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="chevrolet" data-size="8" data-q="malibu 2016+ / equinox 2018+ 8 po malibu 2016+ / equinox 2018+ 8 in chevrolet, gmc et buick chevrolet"><td data-fr="Malibu 2016+ / Equinox 2018+ 8 po" data-en="Malibu 2016+ / Equinox 2018+ 8 in">Malibu 2016+ / Equinox 2018+ 8 po</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="816 $" data-en="$816">816 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="chevrolet" data-size="8" data-q="blazer 8 po, 2019-2021 blazer 8 in, 2019-2021 chevrolet, gmc et buick chevrolet"><td data-fr="Blazer 8 po, 2019-2021" data-en="Blazer 8 in, 2019-2021">Blazer 8 po, 2019-2021</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="855 $" data-en="$855">855 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="buick" data-size="8" data-q="encore 8 po, 2017-2021 encore 8 in, 2017-2021 chevrolet, gmc et buick buick"><td data-fr="Encore 8 po, 2017-2021" data-en="Encore 8 in, 2017-2021">Encore 8 po, 2017-2021</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="chevrolet,gmc" data-size="10.2" data-q="infotainment 3, 10,2 po — tahoe, suburban, yukon, 2021-2023 * infotainment 3, 10.2 in — tahoe, suburban, yukon, 2021-2023 * chevrolet, gmc et buick chevrolet gmc"><td data-fr="Infotainment 3, 10,2 po — Tahoe, Suburban, Yukon, 2021-2023 *" data-en="Infotainment 3, 10.2 in — Tahoe, Suburban, Yukon, 2021-2023 *">Infotainment 3, 10,2 po — Tahoe, Suburban, Yukon, 2021-2023 *</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 853 $" data-en="$1,853">1 853 $</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="ford,lincoln">
+                    <h3 data-fr="Ford et Lincoln" data-en="Ford and Lincoln">Ford et Lincoln</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="ford,lincoln" data-size="8" data-q="sync 2, 8 po, 2011-2016 sync 2, 8 in, 2011-2016 ford et lincoln ford lincoln"><td data-fr="Sync 2, 8 po, 2011-2016" data-en="Sync 2, 8 in, 2011-2016">Sync 2, 8 po, 2011-2016</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="756 $" data-en="$756">756 $</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 073 $" data-en="$1,073">1 073 $</td></tr>
+                            <tr data-brands="ford,lincoln" data-size="8" data-q="sync 3, 8 po, 2016-2020 sync 3, 8 in, 2016-2020 ford et lincoln ford lincoln"><td data-fr="Sync 3, 8 po, 2016-2020" data-en="Sync 3, 8 in, 2016-2020">Sync 3, 8 po, 2016-2020</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="651 $" data-en="$651">651 $</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 223 $" data-en="$1,223">1 223 $</td></tr>
+                            <tr data-brands="ford,lincoln" data-size="8" data-q="sync 4, 8 po, 2021+ * sync 4, 8 in, 2021+ * ford et lincoln ford lincoln"><td data-fr="Sync 4, 8 po, 2021+ *" data-en="Sync 4, 8 in, 2021+ *">Sync 4, 8 po, 2021+ *</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 328 $" data-en="$1,328">1 328 $</td></tr>
+                            <tr data-brands="ford,lincoln" data-size="12" data-q="sync 4, 12 po, 2021+ * sync 4, 12 in, 2021+ * ford et lincoln ford lincoln"><td data-fr="Sync 4, 12 po, 2021+ *" data-en="Sync 4, 12 in, 2021+ *">Sync 4, 12 po, 2021+ *</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 486 $" data-en="$1,486">1 486 $</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="chrysler,dodge,jeep,ram">
+                    <h3 data-fr="Chrysler, Dodge, Jeep et Ram" data-en="Chrysler, Dodge, Jeep and Ram">Chrysler, Dodge, Jeep et Ram</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="8.4" data-q="uconnect 3c 8,4 po, vp3/vp4, 2013-2018 uconnect 3c 8.4 in, vp3/vp4, 2013-2018 chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="Uconnect 3C 8,4 po, VP3/VP4, 2013-2018" data-en="Uconnect 3C 8.4 in, VP3/VP4, 2013-2018">Uconnect 3C 8,4 po, VP3/VP4, 2013-2018</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 013 $" data-en="$1,013">1 013 $</td></tr>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="8.4" data-q="uconnect 3 8,4 po, re2/rb5, 2011-2018 uconnect 3 8.4 in, re2/rb5, 2011-2018 chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="Uconnect 3 8,4 po, RE2/RB5, 2011-2018" data-en="Uconnect 3 8.4 in, RE2/RB5, 2011-2018">Uconnect 3 8,4 po, RE2/RB5, 2011-2018</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 013 $" data-en="$1,013">1 013 $</td></tr>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="8.4" data-q="uconnect 4 / 4c 8,4 po, uaq/uas, 2017+ uconnect 4 / 4c 8.4 in, uaq/uas, 2017+ chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="Uconnect 4 / 4C 8,4 po, UAQ/UAS, 2017+" data-en="Uconnect 4 / 4C 8.4 in, UAQ/UAS, 2017+">Uconnect 4 / 4C 8,4 po, UAQ/UAS, 2017+</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 172 $" data-en="$1,172">1 172 $</td></tr>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="8.4" data-q="uconnect 4c 8,4 po, uav, 2018+ uconnect 4c 8.4 in, uav, 2018+ chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="Uconnect 4C 8,4 po, UAV, 2018+" data-en="Uconnect 4C 8.4 in, UAV, 2018+">Uconnect 4C 8,4 po, UAV, 2018+</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 331 $" data-en="$1,331">1 331 $</td></tr>
+                            <tr data-brands="jeep" data-size="7" data-q="uconnect 4 / 4c 7 po, uam — compass et renegade uconnect 4 / 4c 7 in, uam — compass and renegade chrysler, dodge, jeep et ram jeep"><td data-fr="Uconnect 4 / 4C 7 po, UAM — Compass et Renegade" data-en="Uconnect 4 / 4C 7 in, UAM — Compass and Renegade">Uconnect 4 / 4C 7 po, UAM — Compass et Renegade</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 013 $" data-en="$1,013">1 013 $</td></tr>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="7" data-q="uconnect 4 vp2 7 po, uag, 2017+ uconnect 4 vp2 7 in, uag, 2017+ chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="Uconnect 4 VP2 7 po, UAG, 2017+" data-en="Uconnect 4 VP2 7 in, UAG, 2017+">Uconnect 4 VP2 7 po, UAG, 2017+</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 013 $" data-en="$1,013">1 013 $</td></tr>
+                            <tr data-brands="jeep" data-size="8.4" data-q="uconnect 4 / 4c 8,4 po, uam — compass et renegade, 2018-2022 uconnect 4 / 4c 8.4 in, uam — compass and renegade, 2018-2022 chrysler, dodge, jeep et ram jeep"><td data-fr="Uconnect 4 / 4C 8,4 po, UAM — Compass et Renegade, 2018-2022" data-en="Uconnect 4 / 4C 8.4 in, UAM — Compass and Renegade, 2018-2022">Uconnect 4 / 4C 8,4 po, UAM — Compass et Renegade, 2018-2022</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 172 $" data-en="$1,172">1 172 $</td></tr>
+                            <tr data-brands="jeep,ram,chrysler" data-size="8.4" data-q="uconnect 4 8,4 po, uag sans navigation — grand cherokee, ram, pacifica, 2019+ uconnect 4 8.4 in, uag without navigation — grand cherokee, ram, pacifica, 2019+ chrysler, dodge, jeep et ram jeep ram chrysler"><td data-fr="Uconnect 4 8,4 po, UAG sans navigation — Grand Cherokee, Ram, Pacifica, 2019+" data-en="Uconnect 4 8.4 in, UAG without navigation — Grand Cherokee, Ram, Pacifica, 2019+">Uconnect 4 8,4 po, UAG sans navigation — Grand Cherokee, Ram, Pacifica, 2019+</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 331 $" data-en="$1,331">1 331 $</td></tr>
+                            <tr data-brands="dodge" data-size="10.1" data-q="uconnect 5, 10,1 po — durango, 2021-2025 uconnect 5, 10.1 in — durango, 2021-2025 chrysler, dodge, jeep et ram dodge"><td data-fr="Uconnect 5, 10,1 po — Durango, 2021-2025" data-en="Uconnect 5, 10.1 in — Durango, 2021-2025">Uconnect 5, 10,1 po — Durango, 2021-2025</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 172 $" data-en="$1,172">1 172 $</td></tr>
+                            <tr data-brands="ram" data-size="8.4" data-q="uconnect 5, 8,4 po — ram, 2022-2023 * uconnect 5, 8.4 in — ram, 2022-2023 * chrysler, dodge, jeep et ram ram"><td data-fr="Uconnect 5, 8,4 po — Ram, 2022-2023 *" data-en="Uconnect 5, 8.4 in — Ram, 2022-2023 *">Uconnect 5, 8,4 po — Ram, 2022-2023 *</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 427 $" data-en="$1,427">1 427 $</td></tr>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="6.5" data-q="mygig 6,5 po, 430, 2007-2018 mygig 6.5 in, 430, 2007-2018 chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="MyGig 6,5 po, 430, 2007-2018" data-en="MyGig 6.5 in, 430, 2007-2018">MyGig 6,5 po, 430, 2007-2018</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="chrysler,dodge,jeep,ram" data-size="6.5" data-q="mygig 6,5 po, ren / rer / rhr, 2007-2017 mygig 6.5 in, ren / rer / rhr, 2007-2017 chrysler, dodge, jeep et ram chrysler dodge jeep ram"><td data-fr="MyGIG 6,5 po, REN / RER / RHR, 2007-2017" data-en="MyGIG 6.5 in, REN / RER / RHR, 2007-2017">MyGIG 6,5 po, REN / RER / RHR, 2007-2017</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="honda,acura">
+                    <h3 data-fr="Honda et Acura" data-en="Honda and Acura">Honda et Acura</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="honda" data-size="8" data-q="accord 8 po, 2018-2022 (version clock ou map) accord 8 in, 2018-2022 (clock or map version) honda et acura honda"><td data-fr="Accord 8 po, 2018-2022 (version CLOCK ou MAP)" data-en="Accord 8 in, 2018-2022 (CLOCK or MAP version)">Accord 8 po, 2018-2022 (version CLOCK ou MAP)</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 187 $" data-en="$1,187">1 187 $</td></tr>
+                            <tr data-brands="acura,honda" data-size="7" data-q="tlx / mdx / odyssey 7 po, 2014-2017 tlx / mdx / odyssey 7 in, 2014-2017 honda et acura acura honda"><td data-fr="TLX / MDX / Odyssey 7 po, 2014-2017" data-en="TLX / MDX / Odyssey 7 in, 2014-2017">TLX / MDX / Odyssey 7 po, 2014-2017</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="621 $" data-en="$621">621 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="honda" data-size="7" data-q="honda 7 po — accord, hr-v, fit, 2016-2017 honda 7 in — accord, hr-v, fit, 2016-2017 honda et acura honda"><td data-fr="Honda 7 po — Accord, HR-V, Fit, 2016-2017" data-en="Honda 7 in — Accord, HR-V, Fit, 2016-2017">Honda 7 po — Accord, HR-V, Fit, 2016-2017</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="810 $" data-en="$810">810 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="honda" data-size="7" data-q="hr-v 7 po, 2017-2022 hr-v 7 in, 2017-2022 honda et acura honda"><td data-fr="HR-V 7 po, 2017-2022" data-en="HR-V 7 in, 2017-2022">HR-V 7 po, 2017-2022</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="825 $" data-en="$825">825 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="honda" data-size="7" data-q="cr-v 7 po, 2018-2022 cr-v 7 in, 2018-2022 honda et acura honda"><td data-fr="CR-V 7 po, 2018-2022" data-en="CR-V 7 in, 2018-2022">CR-V 7 po, 2018-2022</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="746 $" data-en="$746">746 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="hyundai,kia">
+                    <h3 data-fr="Hyundai et Kia" data-en="Hyundai and Kia">Hyundai et Kia</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="hyundai,kia" data-size="8" data-q="hyundai et kia 8 po, 2020-2025 hyundai and kia 8 in, 2020-2025 hyundai et kia hyundai kia"><td data-fr="Hyundai et Kia 8 po, 2020-2025" data-en="Hyundai and Kia 8 in, 2020-2025">Hyundai et Kia 8 po, 2020-2025</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 109 $" data-en="$1,109">1 109 $</td></tr>
+                            <tr data-brands="hyundai,kia" data-size="8" data-q="kia et hyundai 8 po, 2018-2023 kia and hyundai 8 in, 2018-2023 hyundai et kia hyundai kia"><td data-fr="Kia et Hyundai 8 po, 2018-2023" data-en="Kia and Hyundai 8 in, 2018-2023">Kia et Hyundai 8 po, 2018-2023</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 109 $" data-en="$1,109">1 109 $</td></tr>
+                            <tr data-brands="kia" data-size="8" data-q="forte 8 po, 2019-2021 forte 8 in, 2019-2021 hyundai et kia kia"><td data-fr="Forte 8 po, 2019-2021" data-en="Forte 8 in, 2019-2021">Forte 8 po, 2019-2021</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 109 $" data-en="$1,109">1 109 $</td></tr>
+                            <tr data-brands="hyundai,kia" data-size="7" data-q="sonata, veloster, sorento, soul 7 po, 2013-2016 sonata, veloster, sorento, soul 7 in, 2013-2016 hyundai et kia hyundai kia"><td data-fr="Sonata, Veloster, Sorento, Soul 7 po, 2013-2016" data-en="Sonata, Veloster, Sorento, Soul 7 in, 2013-2016">Sonata, Veloster, Sorento, Soul 7 po, 2013-2016</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="mazda">
+                    <h3>Mazda</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="mazda" data-size="7" data-q="cx-5 7 po, 2017-2021 (kit delamination) cx-5 7 in, 2017-2021 (delamination kit) mazda mazda"><td data-fr="CX-5 7 po, 2017-2021 (kit délamination)" data-en="CX-5 7 in, 2017-2021 (delamination kit)">CX-5 7 po, 2017-2021 (kit délamination)</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="681 $" data-en="$681">681 $</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="998 $" data-en="$998">998 $</td></tr>
+                            <tr data-brands="mazda" data-size="7" data-q="cx-5 7 po, 2016-2018 cx-5 7 in, 2016-2018 mazda mazda"><td data-fr="CX-5 7 po, 2016-2018" data-en="CX-5 7 in, 2016-2018">CX-5 7 po, 2016-2018</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="840 $" data-en="$840">840 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="mazda" data-size="7" data-q="cx-5 7 po, 2015-2016 cx-5 7 in, 2015-2016 mazda mazda"><td data-fr="CX-5 7 po, 2015-2016" data-en="CX-5 7 in, 2015-2016">CX-5 7 po, 2015-2016</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="681 $" data-en="$681">681 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="mazda" data-size="8" data-q="cx-9 8 po, 2016+ cx-9 8 in, 2016+ mazda mazda"><td data-fr="CX-9 8 po, 2016+" data-en="CX-9 8 in, 2016+">CX-9 8 po, 2016+</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="681 $" data-en="$681">681 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="mazda" data-size="7" data-q="cx-3, mazda3, mx-5, scion ia 7 po, 2014+ cx-3, mazda3, mx-5, scion ia 7 in, 2014+ mazda mazda"><td data-fr="CX-3, Mazda3, MX-5, Scion iA 7 po, 2014+" data-en="CX-3, Mazda3, MX-5, Scion iA 7 in, 2014+">CX-3, Mazda3, MX-5, Scion iA 7 po, 2014+</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="621 $" data-en="$621">621 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="mazda" data-size="7" data-q="mazda6 7 po, 2015-2019 mazda6 7 in, 2015-2019 mazda mazda"><td data-fr="Mazda6 7 po, 2015-2019" data-en="Mazda6 7 in, 2015-2019">Mazda6 7 po, 2015-2019</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="907 $" data-en="$907">907 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="mazda" data-size="7" data-q="mazda3 7 po, 2017-2018 mazda3 7 in, 2017-2018 mazda mazda"><td data-fr="Mazda3 7 po, 2017-2018" data-en="Mazda3 7 in, 2017-2018">Mazda3 7 po, 2017-2018</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="621 $" data-en="$621">621 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="toyota,lexus">
+                    <h3 data-fr="Toyota et Lexus" data-en="Toyota and Lexus">Toyota et Lexus</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="toyota" data-size="6.1" data-q="toyota 6,1 po, plusieurs modeles, 2012-2019 toyota 6.1 in, several models, 2012-2019 toyota et lexus toyota"><td data-fr="Toyota 6,1 po, plusieurs modèles, 2012-2019" data-en="Toyota 6.1 in, several models, 2012-2019">Toyota 6,1 po, plusieurs modèles, 2012-2019</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="651 $" data-en="$651">651 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="toyota" data-size="7" data-q="toyota 7 po — rav4 2014-2018, camry 2015-2017 toyota 7 in — rav4 2014-2018, camry 2015-2017 toyota et lexus toyota"><td data-fr="Toyota 7 po — RAV4 2014-2018, Camry 2015-2017" data-en="Toyota 7 in — RAV4 2014-2018, Camry 2015-2017">Toyota 7 po — RAV4 2014-2018, Camry 2015-2017</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="651 $" data-en="$651">651 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="toyota" data-size="7" data-q="tundra 7 po, 2014-2019 tundra 7 in, 2014-2019 toyota et lexus toyota"><td data-fr="Tundra 7 po, 2014-2019" data-en="Tundra 7 in, 2014-2019">Tundra 7 po, 2014-2019</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="696 $" data-en="$696">696 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="toyota" data-size="7" data-q="camry 7 po, 2018-2020 camry 7 in, 2018-2020 toyota et lexus toyota"><td data-fr="Camry 7 po, 2018-2020" data-en="Camry 7 in, 2018-2020">Camry 7 po, 2018-2020</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="836 $" data-en="$836">836 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="toyota" data-size="8" data-q="highlander 8 po, 2014-2019 highlander 8 in, 2014-2019 toyota et lexus toyota"><td data-fr="Highlander 8 po, 2014-2019" data-en="Highlander 8 in, 2014-2019">Highlander 8 po, 2014-2019</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="651 $" data-en="$651">651 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="lexus" data-size="7.3" data-q="lexus 7,3 po — gs, rx, is lexus 7.3 in — gs, rx, is toyota et lexus lexus"><td data-fr="Lexus 7,3 po — GS, RX, IS" data-en="Lexus 7.3 in — GS, RX, IS">Lexus 7,3 po — GS, RX, IS</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="681 $" data-en="$681">681 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="subaru">
+                    <h3>Subaru</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="subaru" data-size="8" data-q="outback et legacy 8 po, 2018-2019 (phone, map ou tel/map) outback and legacy 8 in, 2018-2019 (phone, map or tel/map) subaru subaru"><td data-fr="Outback et Legacy 8 po, 2018-2019 (PHONE, MAP ou TEL/MAP)" data-en="Outback and Legacy 8 in, 2018-2019 (PHONE, MAP or TEL/MAP)">Outback et Legacy 8 po, 2018-2019 (PHONE, MAP ou TEL/MAP)</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="1 028 $" data-en="$1,028">1 028 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="nissan">
+                    <h3>Nissan</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="nissan" data-size="8" data-q="altima et sentra 8 po, 2019-2020 altima and sentra 8 in, 2019-2020 nissan nissan"><td data-fr="Altima et Sentra 8 po, 2019-2020" data-en="Altima and Sentra 8 in, 2019-2020">Altima et Sentra 8 po, 2019-2020</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="681 $" data-en="$681">681 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="nissan" data-size="7" data-q="kicks et versa 7 po, 2018-2023 kicks and versa 7 in, 2018-2023 nissan nissan"><td data-fr="Kicks et Versa 7 po, 2018-2023" data-en="Kicks and Versa 7 in, 2018-2023">Kicks et Versa 7 po, 2018-2023</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="900 $" data-en="$900">900 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="nissan" data-size="8" data-q="titan / titan xd et frontier 8 po titan / titan xd and frontier 8 in nissan nissan"><td data-fr="Titan / Titan XD et Frontier 8 po" data-en="Titan / Titan XD and Frontier 8 in">Titan / Titan XD et Frontier 8 po</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="1 193 $" data-en="$1,193">1 193 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="nissan" data-size="8" data-q="pathfinder 8 po, 2022-2023 pathfinder 8 in, 2022-2023 nissan nissan"><td data-fr="Pathfinder 8 po, 2022-2023" data-en="Pathfinder 8 in, 2022-2023">Pathfinder 8 po, 2022-2023</td><td class="prix prix--atelier" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="Prix à établir en atelier" data-en="Price set at the shop">Prix à établir en atelier</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="mitsubishi">
+                    <h3>Mitsubishi</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="mitsubishi" data-size="8" data-q="outlander 8 po, 2019-2022 outlander 8 in, 2019-2022 mitsubishi mitsubishi"><td data-fr="Outlander 8 po, 2019-2022" data-en="Outlander 8 in, 2019-2022">Outlander 8 po, 2019-2022</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="651 $" data-en="$651">651 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                            <tr data-brands="mitsubishi" data-size="7" data-q="outlander 7 po, 2018 outlander 7 in, 2018 mitsubishi mitsubishi"><td data-fr="Outlander 7 po, 2018" data-en="Outlander 7 in, 2018">Outlander 7 po, 2018</td><td class="prix" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only" data-fr="810 $" data-en="$810">810 $</td><td class="prix prix--vide" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="volkswagen,volvo">
+                    <h3 data-fr="Volkswagen et Volvo" data-en="Volkswagen and Volvo">Volkswagen et Volvo</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Tactile seulement" data-en="Touch panel only">Tactile seulement</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="volkswagen" data-size="6.5" data-q="volkswagen mib2 6,5 po, 2016-2020 volkswagen mib2 6.5 in, 2016-2020 volkswagen et volvo volkswagen"><td data-fr="Volkswagen MIB2 6,5 po, 2016-2020" data-en="Volkswagen MIB2 6.5 in, 2016-2020">Volkswagen MIB2 6,5 po, 2016-2020</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 127 $" data-en="$1,127">1 127 $</td></tr>
+                            <tr data-brands="volvo" data-size="9.1" data-q="volvo 9,1 po — xc90, xc60, xc40, s60, v60, 2015-2022 volvo 9.1 in — xc90, xc60, xc40, s60, v60, 2015-2022 volkswagen et volvo volvo"><td data-fr="Volvo 9,1 po — XC90, XC60, XC40, S60, V60, 2015-2022" data-en="Volvo 9.1 in — XC90, XC60, XC40, S60, V60, 2015-2022">Volvo 9,1 po — XC90, XC60, XC40, S60, V60, 2015-2022</td><td class="prix prix--vide" data-label="Tactile seulement" data-label-fr="Tactile seulement" data-label-en="Touch panel only">—</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 286 $" data-en="$1,286">1 286 $</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="ram,jeep,ford,tesla">
+                    <h3 data-fr="Écrans de tableau de bord (non tactiles)" data-en="Instrument cluster screens (non-touch)">Écrans de tableau de bord (non tactiles)</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Écran (LCD)" data-en="Screen (LCD)">Écran (LCD)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="ram" data-size="7" data-q="ram 1500 / 2500 / 3500, 7 po, 2013-2018 ram 1500 / 2500 / 3500, 7 in, 2013-2018 ecrans de tableau de bord (non tactiles) ram"><td data-fr="Ram 1500 / 2500 / 3500, 7 po, 2013-2018" data-en="Ram 1500 / 2500 / 3500, 7 in, 2013-2018">Ram 1500 / 2500 / 3500, 7 po, 2013-2018</td><td class="prix" data-label="Écran (LCD)" data-label-fr="Écran (LCD)" data-label-en="Screen (LCD)" data-fr="855 $" data-en="$855">855 $</td></tr>
+                            <tr data-brands="jeep" data-size="7" data-q="wrangler jl / jlu, 7 po, 2018-2022 wrangler jl / jlu, 7 in, 2018-2022 ecrans de tableau de bord (non tactiles) jeep"><td data-fr="Wrangler JL / JLU, 7 po, 2018-2022" data-en="Wrangler JL / JLU, 7 in, 2018-2022">Wrangler JL / JLU, 7 po, 2018-2022</td><td class="prix" data-label="Écran (LCD)" data-label-fr="Écran (LCD)" data-label-en="Screen (LCD)" data-fr="1 142 $" data-en="$1,142">1 142 $</td></tr>
+                            <tr data-brands="ford" data-size="" data-q="focus / escape 2013-2016 et edge 2012-2014 focus / escape 2013-2016 and edge 2012-2014 ecrans de tableau de bord (non tactiles) ford"><td data-fr="Focus / Escape 2013-2016 et Edge 2012-2014" data-en="Focus / Escape 2013-2016 and Edge 2012-2014">Focus / Escape 2013-2016 et Edge 2012-2014</td><td class="prix" data-label="Écran (LCD)" data-label-fr="Écran (LCD)" data-label-en="Screen (LCD)" data-fr="681 $" data-en="$681">681 $</td></tr>
+                            <tr data-brands="tesla" data-size="12.3" data-q="tesla model s / model x, 12,3 po tesla model s / model x, 12.3 in ecrans de tableau de bord (non tactiles) tesla"><td data-fr="Tesla Model S / Model X, 12,3 po" data-en="Tesla Model S / Model X, 12.3 in">Tesla Model S / Model X, 12,3 po</td><td class="prix prix--atelier" data-label="Écran (LCD)" data-label-fr="Écran (LCD)" data-label-en="Screen (LCD)" data-fr="Prix à établir en atelier" data-en="Price set at the shop">Prix à établir en atelier</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ecran__groupe" data-brands="gmc,chevrolet,cadillac">
+                    <h3 data-fr="Écran arrière (divertissement)" data-en="Rear screen (entertainment)">Écran arrière (divertissement)</h3>
+                    <table class="ecran__table">
+                        <thead><tr><th data-fr="Véhicule / système" data-en="Vehicle / system">Véhicule / système</th><th class="prix" data-fr="Écran complet (LCD + tactile)" data-en="Complete screen (LCD + touch)">Écran complet (LCD + tactile)</th></tr></thead>
+                        <tbody>
+                            <tr data-brands="gmc,chevrolet,cadillac" data-size="12.6" data-q="yukon, tahoe, suburban, escalade, 12,6 po, 2021+ yukon, tahoe, suburban, escalade, 12.6 in, 2021+ ecran arriere (divertissement) gmc chevrolet cadillac"><td data-fr="Yukon, Tahoe, Suburban, Escalade, 12,6 po, 2021+" data-en="Yukon, Tahoe, Suburban, Escalade, 12.6 in, 2021+">Yukon, Tahoe, Suburban, Escalade, 12,6 po, 2021+</td><td class="prix" data-label="Écran complet (LCD + tactile)" data-label-fr="Écran complet (LCD + tactile)" data-label-en="Complete screen (LCD + touch)" data-fr="1 922 $" data-en="$1,922">1 922 $</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p class="ecran__rupture" data-fr="* Actuellement en rupture de stock chez notre fournisseur : disponibilité à confirmer." data-en="* Currently out of stock at our supplier: availability to be confirmed.">* Actuellement en rupture de stock chez notre fournisseur : disponibilité à confirmer.</p>
+
+            <details class="outil__details">
+                <summary data-fr="Conditions" data-en="Conditions">Conditions</summary>
+                <ul>
+                    <li data-fr="Les prix affichés sont des prix approximatifs, avant taxes. Ils ne constituent pas une soumission ferme." data-en="The prices shown are approximate, before taxes. They are not a firm quote.">Les prix affichés sont des prix approximatifs, avant taxes. Ils ne constituent pas une soumission ferme.</li>
+                    <li data-fr="Le prix final est confirmé par soumission écrite, après le diagnostic de votre véhicule." data-en="The final price is confirmed by written quote, after your vehicle has been diagnosed.">Le prix final est confirmé par soumission écrite, après le diagnostic de votre véhicule.</li>
+                    <li data-fr="Les prix peuvent changer sans préavis, notamment selon le taux de change et la disponibilité des pièces." data-en="Prices may change without notice, notably with the exchange rate and parts availability.">Les prix peuvent changer sans préavis, notamment selon le taux de change et la disponibilité des pièces.</li>
+                    <li data-fr="La disponibilité des pièces n&#x27;est pas garantie : une pièce peut être en rupture de stock chez le fournisseur au moment de la commande. Dans ce cas, on vous avise du prix et du délai avant de commander, et vous pouvez annuler." data-en="Parts availability is not guaranteed: a part may be out of stock at the supplier when it is ordered. In that case, we let you know the price and lead time before ordering, and you can cancel.">La disponibilité des pièces n'est pas garantie : une pièce peut être en rupture de stock chez le fournisseur au moment de la commande. Dans ce cas, on vous avise du prix et du délai avant de commander, et vous pouvez annuler.</li>
+                    <li data-fr="Le prix couvre le remplacement de l&#x27;écran seulement. Tout autre travail découvert pendant le diagnostic ou la réparation est en sus et ne sera fait qu&#x27;avec votre approbation." data-en="The price covers the screen replacement only. Any other work found during the diagnostic or the repair is extra and will only be done with your approval.">Le prix couvre le remplacement de l'écran seulement. Tout autre travail découvert pendant le diagnostic ou la réparation est en sus et ne sera fait qu'avec votre approbation.</li>
+                    <li data-fr="Le diagnostic n&#x27;est pas inclus dans le prix affiché; il est facturé séparément." data-en="The diagnostic is not included in the price shown; it is billed separately.">Le diagnostic n'est pas inclus dans le prix affiché; il est facturé séparément.</li>
+                    <li data-fr="Aucun travail n&#x27;est commencé sans votre approbation." data-en="No work is started without your approval.">Aucun travail n'est commencé sans votre approbation.</li>
+                    <li data-fr="Les prix s&#x27;appliquent aux années, marques et modèles indiqués. Le prix exact dépend de votre véhicule (année, modèle, version et numéro de pièce)." data-en="Prices apply to the years, makes and models listed. The exact price depends on your vehicle (year, model, trim and part number).">Les prix s'appliquent aux années, marques et modèles indiqués. Le prix exact dépend de votre véhicule (année, modèle, version et numéro de pièce).</li>
+                    <li data-fr="En cas d&#x27;erreur d&#x27;affichage (prix ou compatibilité), le prix de la soumission écrite prévaut." data-en="In case of a display error (price or compatibility), the written quote price prevails.">En cas d'erreur d'affichage (prix ou compatibilité), le prix de la soumission écrite prévaut.</li>
+                    <li data-fr="Les délais de disponibilité des pièces et de réparation sont approximatifs et ne sont pas garantis." data-en="Parts availability and repair lead times are approximate and not guaranteed.">Les délais de disponibilité des pièces et de réparation sont approximatifs et ne sont pas garantis.</li>
+                </ul>
+            </details>
+
+        </div>
+    </main>
+
+    <!-- ========== CE QU'ON FAIT ========== -->
+    <section class="section section--light">
+        <div class="wrap">
+            <div class="section__head">
+                <span class="section__tag" data-fr="Notre spécialité depuis 2004" data-en="Our specialty since 2004">Notre spécialité depuis 2004</span>
+                <h2 data-fr="Un écran qui lâche, c'est plus qu'un inconvénient" data-en="A failed screen is more than an inconvenience">Un écran qui lâche, c'est plus qu'un inconvénient</h2>
+                <p data-fr="Sur les véhicules d'aujourd'hui, l'écran tactile central, c'est le centre de commande : navigation, musique, caméra de recul, et souvent même le chauffage et la climatisation. Quand il lâche, vous perdez l'accès à des fonctions essentielles." data-en="On today's vehicles, the center touchscreen is the command center: navigation, music, backup camera, and often even heating and air conditioning. When it fails, you lose access to essential functions.">Sur les véhicules d'aujourd'hui, l'écran tactile central, c'est le centre de commande : navigation, musique, caméra de recul, et souvent même le chauffage et la climatisation. Quand il lâche, vous perdez l'accès à des fonctions essentielles.</p>
+            </div>
+
+            <div class="metier">
+                <div class="metier__bloc reveal">
+                    <div class="metier__ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 7.5v4M12 14h.01"/><path d="M8 20.5h8"/></svg>
+                    </div>
+                    <h3 data-fr="Les signes que l'écran a un problème" data-en="Signs your screen has a problem">Les signes que l'écran a un problème</h3>
+                    <ul class="metier__liste">
+                        <li data-fr="L&#x27;écran reste noir, même si le véhicule et la radio fonctionnent" data-en="The screen stays black, even though the vehicle and the radio work">L'écran reste noir, même si le véhicule et la radio fonctionnent</li>
+                        <li data-fr="Le tactile ne répond plus, ou seulement à certains endroits" data-en="Touch no longer responds, or only in some spots">Le tactile ne répond plus, ou seulement à certains endroits</li>
+                        <li data-fr="L&#x27;écran s&#x27;active tout seul : touches fantômes, menus qui changent sans raison" data-en="The screen activates on its own: ghost touches, menus changing for no reason">L'écran s'active tout seul : touches fantômes, menus qui changent sans raison</li>
+                        <li data-fr="L&#x27;écran est fissuré ou brisé" data-en="The screen is cracked or broken">L'écran est fissuré ou brisé</li>
+                        <li data-fr="L&#x27;image scintille, des lignes apparaissent ou des zones restent noires" data-en="The image flickers, lines appear or areas stay black">L'image scintille, des lignes apparaissent ou des zones restent noires</li>
+                    </ul>
+                </div>
+                <div class="metier__bloc reveal">
+                    <div class="metier__ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M9 4l2.5 5-3 2.5L11 17M15 4l-1.5 4 3 2"/></svg>
+                    </div>
+                    <h3 data-fr="Pourquoi l'écran tactile brise" data-en="Why touchscreens break">Pourquoi l'écran tactile brise</h3>
+                    <ul class="metier__liste">
+                        <li data-fr="Un impact : un objet qui tombe sur l&#x27;écran, un coup en nettoyant" data-en="An impact: something falling on the screen, a knock while cleaning">Un impact : un objet qui tombe sur l'écran, un coup en nettoyant</li>
+                        <li data-fr="La dalle tactile qui ne détecte plus vos doigts, ou seulement par endroits" data-en="The touch panel no longer detects your fingers, or only in places">La dalle tactile qui ne détecte plus vos doigts, ou seulement par endroits</li>
+                        <li data-fr="La dalle d&#x27;affichage qui perd des zones, scintille ou reste noire" data-en="The display panel losing areas, flickering or staying black">La dalle d'affichage qui perd des zones, scintille ou reste noire</li>
+                        <li data-fr="Un connecteur ou un câble débranché, corrodé ou endommagé derrière l&#x27;écran" data-en="A connector or cable behind the screen that is unplugged, corroded or damaged">Un connecteur ou un câble débranché, corrodé ou endommagé derrière l'écran</li>
+                        <li data-fr="L&#x27;eau ou la chaleur : infiltration, condensation ou chaleur extrême" data-en="Water or heat: leaks, condensation or extreme heat">L'eau ou la chaleur : infiltration, condensation ou chaleur extrême</li>
+                    </ul>
+                </div>
+                <div class="metier__bloc reveal">
+                    <div class="metier__ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <h3 data-fr="Ce qu'on fait chez Électr'auto" data-en="What we do at Électr'auto">Ce qu'on fait chez Électr'auto</h3>
+                    <p data-fr="On commence par un diagnostic électronique avancé de l'écran et du module d'infodivertissement, pour trouver la composante en cause au lieu de remplacer des pièces au hasard. On remplace ensuite ce qui est défectueux, la dalle tactile, l'écran complet ou le module, et on vérifie que tout fonctionne : tactile, affichage, caméra de recul, commandes au volant, chauffage et climatisation. Diagnostic transparent et devis détaillé avant toute intervention." data-en="We start with an advanced electronic diagnostic of the screen and the infotainment module, to find the faulty component instead of replacing parts at random. We then replace what is defective, the touch panel, the complete screen or the module, and check that everything works: touch, display, backup camera, steering wheel controls, heating and air conditioning. Transparent diagnostic and detailed quote before any work.">On commence par un diagnostic électronique avancé de l'écran et du module d'infodivertissement, pour trouver la composante en cause au lieu de remplacer des pièces au hasard. On remplace ensuite ce qui est défectueux, la dalle tactile, l'écran complet ou le module, et on vérifie que tout fonctionne : tactile, affichage, caméra de recul, commandes au volant, chauffage et climatisation. Diagnostic transparent et devis détaillé avant toute intervention.</p>
+                </div>
+            </div>
+
+            <div class="ecran__echelle reveal">
+                <h3 data-fr="Combien ça coûte?" data-en="How much does it cost?">Combien ça coûte?</h3>
+                <p data-fr="Le coût dépend de la composante en cause. De la moins coûteuse à la plus coûteuse :" data-en="The cost depends on the faulty component. From least to most expensive:">Le coût dépend de la composante en cause. De la moins coûteuse à la plus coûteuse :</p>
+                <div class="ecran__paliers">
+                    <span class="ecran__palier" data-fr="Connecteur ou câblage" data-en="Connector or wiring">Connecteur ou câblage</span>
+                    <span class="ecran__fleche" aria-hidden="true">&rarr;</span>
+                    <span class="ecran__palier" data-fr="Dalle tactile" data-en="Touch panel">Dalle tactile</span>
+                    <span class="ecran__fleche" aria-hidden="true">&rarr;</span>
+                    <span class="ecran__palier" data-fr="Écran complet" data-en="Complete screen">Écran complet</span>
+                    <span class="ecran__fleche" aria-hidden="true">&rarr;</span>
+                    <span class="ecran__palier" data-fr="Module au complet" data-en="Complete module">Module au complet</span>
+                </div>
+                <p data-fr="Chaque véhicule est différent : c'est le diagnostic qui détermine le coût exact." data-en="Every vehicle is different: the diagnostic determines the exact cost.">Chaque véhicule est différent : c'est le diagnostic qui détermine le coût exact.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOIRE AUX QUESTIONS ========== -->
+    <section class="section section--dark">
+        <div class="wrap">
+            <div class="section__head">
+                <span class="section__tag" data-fr="Foire aux questions" data-en="Frequently asked questions">Foire aux questions</span>
+                <h2 data-fr="Les questions qu'on nous pose le plus souvent" data-en="The questions we get asked most often">Les questions qu'on nous pose le plus souvent</h2>
+                <p data-fr="Vitre tactile ou écran complet, diagnostic, prix : voici nos réponses sur le remplacement d'écran tactile." data-en="Touch glass or complete screen, diagnostic, prices: here are our answers on touchscreen replacement.">Vitre tactile ou écran complet, diagnostic, prix : voici nos réponses sur le remplacement d'écran tactile.</p>
+            </div>
+
+            <div class="faq">
+                <details class="faq__bloc">
+                    <summary>
+                        <span class="faq__nom" data-fr="L&#x27;écran et la réparation" data-en="The screen and the repair">L'écran et la réparation</span>
+                        <span class="faq__compte"><b>5</b> <span data-fr="questions" data-en="questions">questions</span></span>
+                    </summary>
+                    <div class="faq__corps">
+                        <details class="faq__item">
+                            <summary data-fr="C&#x27;est quoi un digitizer?" data-en="What is a digitizer?">C'est quoi un digitizer?</summary>
+                            <p data-fr="C&#x27;est la vitre tactile devant l&#x27;affichage de votre écran. Quand elle est fissurée, délaminée ou qu&#x27;elle appuie toute seule, on peut souvent la remplacer sans changer tout l&#x27;écran." data-en="It is the touch glass in front of your screen&#x27;s display. When it is cracked, delaminated or pressing on its own, we can often replace it without changing the whole screen.">C'est la vitre tactile devant l'affichage de votre écran. Quand elle est fissurée, délaminée ou qu'elle appuie toute seule, on peut souvent la remplacer sans changer tout l'écran.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Tactile seulement ou écran complet : comment savoir?" data-en="Touch panel only or complete screen: how do I know?">Tactile seulement ou écran complet : comment savoir?</summary>
+                            <p data-fr="Ça dépend de ce qui est brisé. Si l&#x27;image est belle mais que le tactile ne répond plus, on remplace seulement la partie tactile. Si l&#x27;image est brisée, noire ou qu&#x27;elle scintille, on remplace l&#x27;écran au complet. C&#x27;est le diagnostic qui le détermine : vous ne payez que ce qui est vraiment à remplacer." data-en="It depends on what is broken. If the image looks fine but touch no longer responds, we replace only the touch part. If the image is broken, black or flickering, we replace the complete screen. The diagnostic decides: you only pay for what really needs replacing.">Ça dépend de ce qui est brisé. Si l'image est belle mais que le tactile ne répond plus, on remplace seulement la partie tactile. Si l'image est brisée, noire ou qu'elle scintille, on remplace l'écran au complet. C'est le diagnostic qui le détermine : vous ne payez que ce qui est vraiment à remplacer.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Est-ce que je peux démonter l&#x27;écran moi-même?" data-en="Can I take the screen apart myself?">Est-ce que je peux démonter l'écran moi-même?</summary>
+                            <p data-fr="On vous le déconseille. Les nappes et les connecteurs derrière l&#x27;écran sont fragiles, et un mauvais branchement peut endommager le module. Et ne continuez pas à utiliser un écran fissuré : en plus du risque de coupure, le tactile peut déclencher des fonctions tout seul." data-en="We advise against it. The ribbon cables and connectors behind the screen are fragile, and a bad connection can damage the module. And don&#x27;t keep using a cracked screen: besides the risk of cuts, the touch panel can trigger functions on its own.">On vous le déconseille. Les nappes et les connecteurs derrière l'écran sont fragiles, et un mauvais branchement peut endommager le module. Et ne continuez pas à utiliser un écran fissuré : en plus du risque de coupure, le tactile peut déclencher des fonctions tout seul.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Est-ce que je peux attendre avant de faire réparer mon écran?" data-en="Can I wait before getting my screen repaired?">Est-ce que je peux attendre avant de faire réparer mon écran?</summary>
+                            <p data-fr="Mieux vaut le faire vérifier dès le premier signe. Sur plusieurs véhicules, le chauffage, la climatisation et la caméra de recul passent par l&#x27;écran tactile : un écran mort, c&#x27;est aussi rouler sans caméra de recul et sans pouvoir régler le chauffage. Une touche fantôme peut aussi changer vos réglages pendant que vous roulez, et un écran qui ne répond plus peut cacher un problème de module." data-en="It is best to have it checked at the first sign. On many vehicles, heating, air conditioning and the backup camera go through the touchscreen: a dead screen also means driving without a backup camera and without being able to adjust the heat. A ghost touch can also change your settings while you drive, and a screen that no longer responds can hide a module problem.">Mieux vaut le faire vérifier dès le premier signe. Sur plusieurs véhicules, le chauffage, la climatisation et la caméra de recul passent par l'écran tactile : un écran mort, c'est aussi rouler sans caméra de recul et sans pouvoir régler le chauffage. Une touche fantôme peut aussi changer vos réglages pendant que vous roulez, et un écran qui ne répond plus peut cacher un problème de module.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Pourquoi faire remplacer mon écran chez Électr&#x27;auto?" data-en="Why have my screen replaced at Électr&#x27;auto?">Pourquoi faire remplacer mon écran chez Électr'auto?</summary>
+                            <p data-fr="L&#x27;électricité et l&#x27;électronique automobile, c&#x27;est notre spécialité depuis plus de 20 ans. On travaille avec des outils de diagnostic et de réparation de dernière génération, on vous remet un devis détaillé avant toute intervention, et nos réparations sont garanties." data-en="Automotive electrics and electronics have been our specialty for more than 20 years. We work with the latest diagnostic and repair tools, give you a detailed quote before any work, and our repairs are guaranteed.">L'électricité et l'électronique automobile, c'est notre spécialité depuis plus de 20 ans. On travaille avec des outils de diagnostic et de réparation de dernière génération, on vous remet un devis détaillé avant toute intervention, et nos réparations sont garanties.</p>
+                        </details>
+                    </div>
+                </details>
+                <details class="faq__bloc">
+                    <summary>
+                        <span class="faq__nom" data-fr="Prix et conditions" data-en="Prices and conditions">Prix et conditions</span>
+                        <span class="faq__compte"><b>4</b> <span data-fr="questions" data-en="questions">questions</span></span>
+                    </summary>
+                    <div class="faq__corps">
+                        <details class="faq__item">
+                            <summary data-fr="Comment le prix est-il calculé?" data-en="How is the price calculated?">Comment le prix est-il calculé?</summary>
+                            <p data-fr="Le prix comprend la pièce de remplacement neuve et la main-d&#x27;œuvre pour retirer le module, remplacer l&#x27;écran et tout réinstaller. Il est approximatif et peut varier selon le modèle exact de votre véhicule et le taux de change. Le prix final est confirmé par soumission écrite, après le diagnostic." data-en="The price includes the new replacement part and the labour to remove the module, replace the screen and reinstall everything. It is approximate and may vary with your vehicle&#x27;s exact model and the exchange rate. The final price is confirmed by written quote, after the diagnostic.">Le prix comprend la pièce de remplacement neuve et la main-d'œuvre pour retirer le module, remplacer l'écran et tout réinstaller. Il est approximatif et peut varier selon le modèle exact de votre véhicule et le taux de change. Le prix final est confirmé par soumission écrite, après le diagnostic.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Le diagnostic est-il inclus dans le prix affiché?" data-en="Is the diagnostic included in the price shown?">Le diagnostic est-il inclus dans le prix affiché?</summary>
+                            <p data-fr="Non. Le diagnostic est facturé séparément, et les taxes s&#x27;ajoutent au prix affiché. Aucun travail n&#x27;est commencé sans votre approbation." data-en="No. The diagnostic is billed separately, and taxes are added to the price shown. No work is started without your approval.">Non. Le diagnostic est facturé séparément, et les taxes s'ajoutent au prix affiché. Aucun travail n'est commencé sans votre approbation.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Que se passe-t-il si la pièce est en rupture de stock?" data-en="What happens if the part is out of stock?">Que se passe-t-il si la pièce est en rupture de stock?</summary>
+                            <p data-fr="Certaines pièces sont en rupture chez notre fournisseur : elles sont marquées d&#x27;un astérisque dans la liste. Si c&#x27;est le cas au moment de commander, on vous avise du prix et du délai avant de commander, et vous pouvez annuler." data-en="Some parts are out of stock at our supplier: they are marked with an asterisk in the list. If that is the case when ordering, we let you know the price and lead time before ordering, and you can cancel.">Certaines pièces sont en rupture chez notre fournisseur : elles sont marquées d'un astérisque dans la liste. Si c'est le cas au moment de commander, on vous avise du prix et du délai avant de commander, et vous pouvez annuler.</p>
+                        </details>
+                        <details class="faq__item">
+                            <summary data-fr="Mon modèle n&#x27;est pas dans la liste, qu&#x27;est-ce que je fais?" data-en="My model is not on the list, what do I do?">Mon modèle n'est pas dans la liste, qu'est-ce que je fais?</summary>
+                            <p data-fr="Appelez-nous au 1.418.666.9769 pour une soumission. Dites-nous l&#x27;année, la marque et le modèle de votre véhicule, et ce que fait votre écran : on vous revient avec un prix." data-en="Call us at 1.418.666.9769 for a quote. Tell us your vehicle&#x27;s year, make and model, and what your screen is doing: we will get back to you with a price.">Appelez-nous au 1.418.666.9769 pour une soumission. Dites-nous l'année, la marque et le modèle de votre véhicule, et ce que fait votre écran : on vous revient avec un prix.</p>
+                        </details>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NOUS JOINDRE ========== -->
+    <section class="section section--light">
+        <div class="wrap">
+            <div class="section__head">
+                <span class="section__tag" data-fr="Nous joindre" data-en="Get in touch">Nous joindre</span>
+                <h2 data-fr="Un écran à remplacer?" data-en="A screen to replace?">Un écran à remplacer?</h2>
+                <p data-fr="Appelez-nous ou prenez rendez-vous. On confirme quel écran il vous faut, son prix et le délai, avant de commander quoi que ce soit." data-en="Call us or book an appointment. We confirm which screen you need, its price and the lead time, before ordering anything.">Appelez-nous ou prenez rendez-vous. On confirme quel écran il vous faut, son prix et le délai, avant de commander quoi que ce soit.</p>
+            </div>
+            <div class="outil__cta">
+                <div class="outil__cta-infos">
+                    <p class="outil__cta-ligne">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>2485, boul. Wilfrid-Hamel, Québec (QC) G1P 2H9</span>
+                    </p>
+                    <p class="outil__cta-ligne">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <span data-fr="Lundi au jeudi : 8 h à 12 h et 12 h 30 à 17 h. Vendredi : 8 h à 12 h." data-en="Monday to Thursday: 8 a.m. to noon and 12:30 to 5 p.m. Friday: 8 a.m. to noon.">Lundi au jeudi : 8 h à 12 h et 12 h 30 à 17 h. Vendredi : 8 h à 12 h.</span>
+                    </p>
+                </div>
+                <div class="outil__cta-actions">
+                    <a href="rendez-vous.html" class="btn btn--primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span data-fr="Prendre rendez-vous" data-en="Book an Appointment">Prendre rendez-vous</span>
+                    </a>
+                    <a href="tel:+14186669769" class="btn btn--outline-dark">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>1.418.666.9769</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PIED DE PAGE ========== -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <span class="footer__logo">ELECTR<span class="o">&#8217;</span>AUTO</span>
+                    <p data-fr="Mécanique Générale" data-en="General Mechanics">Mécanique Générale</p>
+                </div>
+                <div class="footer__col">
+                    <h4 data-fr="Navigation" data-en="Navigation">Navigation</h4>
+                    <a href="index.html#hero" data-fr="Accueil" data-en="Home">Accueil</a>
+                    <a href="index.html#services" data-fr="Services" data-en="Services">Services</a>
+                    <a href="index.html#about" data-fr="À Propos" data-en="About">À Propos</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="rendez-vous.html" data-fr="Rendez-vous" data-en="Appointment">Rendez-vous</a>
+                    <a href="index.html#contact" data-fr="Contact" data-en="Contact">Contact</a>
+                </div>
+                <div class="footer__col">
+                    <h4 data-fr="Coordonnées" data-en="Contact Info">Coordonnées</h4>
+                    <a href="tel:+14186669769">1.418.666.9769</a>
+                    <a href="mailto:info@electrautoquebec.com">info@electrautoquebec.com</a>
+                    <span>2485, boul. Wilfrid-Hamel</span>
+                    <span>Québec (QC) G1P 2H9</span>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Électr'auto Québec - <span data-fr="Tous droits réservés" data-en="All rights reserved">Tous droits réservés</span></p>
+                <a href="admin.html" class="footer__admin">Admin</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/v2.js"></script>
+    <script>
+    (function () {
+        // Donnees du selecteur, reprises telles quelles du fichier de prix
+        // du 23 novembre 2026. Ligne : n/ne = nom fr/en, t = type d'ecran,
+        // opts = [{o: option, p: prix ou null, atelier}], r = rupture,
+        // aMin/aMax = annees (null = aucune annee connue).
+        // DONNEES[marque][modele] = index dans LIGNES (un ecran partage par
+        // plusieurs modeles n'est ecrit qu'une fois).
+        var MARQUES = ["Acura","Buick","Cadillac","Chevrolet","Chrysler","Dodge","Ford","GMC","Honda","Hyundai","Jeep","Kia","Lexus","Lincoln","Mazda","Mitsubishi","Nissan","Ram","Subaru","Tesla","Toyota","Volkswagen","Volvo"];
+        var LIGNES = [{"n":"7 po (TLX / MDX / Odyssey)","t":"central","opts":[{"o":"Tactile seulement","p":"621 $","atelier":false}],"r":false,"aMin":2014,"aMax":2017,"ne":"7 in (TLX / MDX / Odyssey)"},{"n":"Encore 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false}],"r":false,"aMin":2017,"aMax":2021,"ne":"Encore 8 in"},{"n":"CUE Basic","t":"central","opts":[{"o":"Tactile seulement","p":"711 $","atelier":false}],"r":false,"aMin":2013,"aMax":2020,"ne":"CUE Basic"},{"n":"CUE Premium","t":"central","opts":[{"o":"Tactile seulement","p":"838 $","atelier":false}],"r":false,"aMin":2013,"aMax":2020,"ne":"CUE Premium"},{"n":"Écran arrière 12,6 po","t":"arriere","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 922 $","atelier":false}],"r":false,"aMin":2021,"aMax":null,"ne":"Rear screen 12.6 in"},{"n":"CUE XT5 / XT6","t":"central","opts":[{"o":"Tactile seulement","p":"1 034 $","atelier":false}],"r":false,"aMin":2017,"aMax":2022,"ne":"CUE XT5 / XT6"},{"n":"Blazer 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"855 $","atelier":false}],"r":false,"aMin":2019,"aMax":2021,"ne":"Blazer 8 in"},{"n":"MyLink 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"744 $","atelier":false},{"o":"Écran complet (LCD + tactile)","p":"1 058 $","atelier":false}],"r":false,"aMin":null,"aMax":null,"ne":"MyLink 8 in"},{"n":"MyLink 8 po (Malibu / Equinox)","t":"central","opts":[{"o":"Tactile seulement","p":"816 $","atelier":false}],"r":false,"aMin":2018,"aMax":2024,"ne":"MyLink 8 in (Malibu / Equinox)"},{"n":"MyLink 8 po (Malibu / Equinox)","t":"central","opts":[{"o":"Tactile seulement","p":"816 $","atelier":false}],"r":false,"aMin":2016,"aMax":2025,"ne":"MyLink 8 in (Malibu / Equinox)"},{"n":"MyLink 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false}],"r":false,"aMin":2012,"aMax":2016,"ne":"MyLink 7 in"},{"n":"Infotainment 3, 10,2 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 853 $","atelier":false}],"r":true,"aMin":2021,"aMax":2023,"ne":"Infotainment 3, 10.2 in"},{"n":"Traverse 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"1 034 $","atelier":false}],"r":false,"aMin":2018,"aMax":2021,"ne":"Traverse 8 in"},{"n":"MyLink 8 po (Malibu / Equinox)","t":"central","opts":[{"o":"Tactile seulement","p":"816 $","atelier":false}],"r":false,"aMin":2016,"aMax":2019,"ne":"MyLink 8 in (Malibu / Equinox)"},{"n":"MyGIG 6,5 po (REN / RER / RHR)","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false}],"r":false,"aMin":2007,"aMax":2017,"ne":"MyGIG 6.5 in (REN / RER / RHR)"},{"n":"MyGig 6,5 po (430)","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false}],"r":false,"aMin":2007,"aMax":2018,"ne":"MyGig 6.5 in (430)"},{"n":"Uconnect 3 8,4 po (RE2/RB5)","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false},{"o":"Écran complet (LCD + tactile)","p":"1 013 $","atelier":false}],"r":false,"aMin":2011,"aMax":2018,"ne":"Uconnect 3 8.4 in (RE2/RB5)"},{"n":"Uconnect 3C 8,4 po (VP3/VP4)","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false},{"o":"Écran complet (LCD + tactile)","p":"1 013 $","atelier":false}],"r":false,"aMin":2013,"aMax":2018,"ne":"Uconnect 3C 8.4 in (VP3/VP4)"},{"n":"Uconnect 4 / 4C 8,4 po (UAQ/UAS)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 172 $","atelier":false}],"r":false,"aMin":2017,"aMax":null,"ne":"Uconnect 4 / 4C 8.4 in (UAQ/UAS)"},{"n":"Uconnect 4 VP2 7 po (UAG)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 013 $","atelier":false}],"r":false,"aMin":2017,"aMax":null,"ne":"Uconnect 4 VP2 7 in (UAG)"},{"n":"Uconnect 4C 8,4 po (UAV)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 331 $","atelier":false}],"r":false,"aMin":2018,"aMax":null,"ne":"Uconnect 4C 8.4 in (UAV)"},{"n":"Uconnect 4 8,4 po (UAG, sans navigation)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 331 $","atelier":false}],"r":false,"aMin":2019,"aMax":null,"ne":"Uconnect 4 8.4 in (UAG, without navigation)"},{"n":"Uconnect 5, 10,1 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 172 $","atelier":false}],"r":false,"aMin":2021,"aMax":2025,"ne":"Uconnect 5, 10.1 in"},{"n":"Sync 2, 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"756 $","atelier":false},{"o":"Écran complet (LCD + tactile)","p":"1 073 $","atelier":false}],"r":false,"aMin":2011,"aMax":2016,"ne":"Sync 2, 8 in"},{"n":"Tableau de bord (Focus / Escape / Edge)","t":"tableau","opts":[{"o":"Écran (LCD)","p":"681 $","atelier":false}],"r":false,"aMin":2012,"aMax":2014,"ne":"Instrument cluster (Focus / Escape / Edge)"},{"n":"Sync 3, 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"651 $","atelier":false},{"o":"Écran complet (LCD + tactile)","p":"1 223 $","atelier":false}],"r":false,"aMin":2016,"aMax":2020,"ne":"Sync 3, 8 in"},{"n":"Sync 4, 12 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 486 $","atelier":false}],"r":true,"aMin":2021,"aMax":null,"ne":"Sync 4, 12 in"},{"n":"Sync 4, 8 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 328 $","atelier":false}],"r":true,"aMin":2021,"aMax":null,"ne":"Sync 4, 8 in"},{"n":"Tableau de bord (Focus / Escape / Edge)","t":"tableau","opts":[{"o":"Écran (LCD)","p":"681 $","atelier":false}],"r":false,"aMin":2013,"aMax":2016,"ne":"Instrument cluster (Focus / Escape / Edge)"},{"n":"Honda 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"810 $","atelier":false}],"r":false,"aMin":2016,"aMax":2017,"ne":"Honda 7 in"},{"n":"Accord 8 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 187 $","atelier":false}],"r":false,"aMin":2018,"aMax":2022,"ne":"Accord 8 in"},{"n":"CR-V 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"746 $","atelier":false}],"r":false,"aMin":2018,"aMax":2022,"ne":"CR-V 7 in"},{"n":"HR-V 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"825 $","atelier":false}],"r":false,"aMin":2017,"aMax":2022,"ne":"HR-V 7 in"},{"n":"7 po (Sonata, Veloster, Sorento, Soul)","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false}],"r":false,"aMin":2013,"aMax":2016,"ne":"7 in (Sonata, Veloster, Sorento, Soul)"},{"n":"8 po (2018-2023)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 109 $","atelier":false}],"r":false,"aMin":2018,"aMax":2023,"ne":"8 in (2018-2023)"},{"n":"8 po (2020-2025)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 109 $","atelier":false}],"r":false,"aMin":2020,"aMax":2025,"ne":"8 in (2020-2025)"},{"n":"Uconnect 4 / 4C 8,4 po (UAM)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 172 $","atelier":false}],"r":false,"aMin":2018,"aMax":2022,"ne":"Uconnect 4 / 4C 8.4 in (UAM)"},{"n":"Uconnect 4 / 4C 7 po (UAM)","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 013 $","atelier":false}],"r":false,"aMin":null,"aMax":null,"ne":"Uconnect 4 / 4C 7 in (UAM)"},{"n":"Wrangler 7 po (tableau de bord)","t":"tableau","opts":[{"o":"Écran (LCD)","p":"1 142 $","atelier":false}],"r":false,"aMin":2018,"aMax":2022,"ne":"Wrangler 7 in (instrument cluster)"},{"n":"Forte 8 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 109 $","atelier":false}],"r":false,"aMin":2019,"aMax":2021,"ne":"Forte 8 in"},{"n":"Lexus 7,3 po","t":"central","opts":[{"o":"Tactile seulement","p":"681 $","atelier":false}],"r":false,"aMin":null,"aMax":null,"ne":"Lexus 7.3 in"},{"n":"7 po (CX-3, Mazda3, MX-5, Scion iA)","t":"central","opts":[{"o":"Tactile seulement","p":"621 $","atelier":false}],"r":false,"aMin":2014,"aMax":null,"ne":"7 in (CX-3, Mazda3, MX-5, Scion iA)"},{"n":"CX-5 7 po, 2015-2016","t":"central","opts":[{"o":"Tactile seulement","p":"681 $","atelier":false}],"r":false,"aMin":2015,"aMax":2016,"ne":"CX-5 7 in, 2015-2016"},{"n":"CX-5 7 po, 2016-2018","t":"central","opts":[{"o":"Tactile seulement","p":"840 $","atelier":false}],"r":false,"aMin":2016,"aMax":2018,"ne":"CX-5 7 in, 2016-2018"},{"n":"CX-5 7 po, 2017-2021 (kit délamination)","t":"central","opts":[{"o":"Tactile seulement","p":"681 $","atelier":false},{"o":"Écran complet (LCD + tactile)","p":"998 $","atelier":false}],"r":false,"aMin":2017,"aMax":2021,"ne":"CX-5 7 in, 2017-2021 (delamination kit)"},{"n":"CX-9 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"681 $","atelier":false}],"r":false,"aMin":2016,"aMax":null,"ne":"CX-9 8 in"},{"n":"Mazda3 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"621 $","atelier":false}],"r":false,"aMin":2017,"aMax":2018,"ne":"Mazda3 7 in"},{"n":"Mazda6 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"907 $","atelier":false}],"r":false,"aMin":2015,"aMax":2019,"ne":"Mazda6 7 in"},{"n":"Outlander 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"651 $","atelier":false}],"r":false,"aMin":2019,"aMax":2022,"ne":"Outlander 8 in"},{"n":"Outlander 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"810 $","atelier":false}],"r":false,"aMin":2018,"aMax":2018,"ne":"Outlander 7 in"},{"n":"Altima et Sentra 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"681 $","atelier":false}],"r":false,"aMin":2019,"aMax":2020,"ne":"Altima and Sentra 8 in"},{"n":"8 po (Titan / Frontier)","t":"central","opts":[{"o":"Tactile seulement","p":"1 193 $","atelier":false}],"r":false,"aMin":2022,"aMax":2024,"ne":"8 in (Titan / Frontier)"},{"n":"Kicks et Versa 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"900 $","atelier":false}],"r":false,"aMin":2018,"aMax":2023,"ne":"Kicks and Versa 7 in"},{"n":"Pathfinder 8 po","t":"central","opts":[{"o":"Tactile seulement","p":null,"atelier":true}],"r":false,"aMin":2022,"aMax":2023,"ne":"Pathfinder 8 in"},{"n":"8 po (Titan / Frontier)","t":"central","opts":[{"o":"Tactile seulement","p":"1 193 $","atelier":false}],"r":false,"aMin":2020,"aMax":2023,"ne":"8 in (Titan / Frontier)"},{"n":"Ram 7 po (tableau de bord)","t":"tableau","opts":[{"o":"Écran (LCD)","p":"855 $","atelier":false}],"r":false,"aMin":2013,"aMax":2018,"ne":"Ram 7 in (instrument cluster)"},{"n":"Uconnect 5, 8,4 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 427 $","atelier":false}],"r":true,"aMin":2022,"aMax":2023,"ne":"Uconnect 5, 8.4 in"},{"n":"Outback et Legacy 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"1 028 $","atelier":false}],"r":false,"aMin":2018,"aMax":2019,"ne":"Outback and Legacy 8 in"},{"n":"Tesla 12,3 po (tableau de bord)","t":"tableau","opts":[{"o":"Écran (LCD)","p":null,"atelier":true}],"r":false,"aMin":null,"aMax":null,"ne":"Tesla 12.3 in (instrument cluster)"},{"n":"Toyota 6,1 po","t":"central","opts":[{"o":"Tactile seulement","p":"651 $","atelier":false}],"r":false,"aMin":2012,"aMax":2019,"ne":"Toyota 6.1 in"},{"n":"Toyota 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"651 $","atelier":false}],"r":false,"aMin":2015,"aMax":2017,"ne":"Toyota 7 in"},{"n":"Camry 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"836 $","atelier":false}],"r":false,"aMin":2018,"aMax":2020,"ne":"Camry 7 in"},{"n":"Highlander 8 po","t":"central","opts":[{"o":"Tactile seulement","p":"651 $","atelier":false}],"r":false,"aMin":2014,"aMax":2019,"ne":"Highlander 8 in"},{"n":"Toyota 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"651 $","atelier":false}],"r":false,"aMin":2014,"aMax":2018,"ne":"Toyota 7 in"},{"n":"Tundra 7 po","t":"central","opts":[{"o":"Tactile seulement","p":"696 $","atelier":false}],"r":false,"aMin":2014,"aMax":2019,"ne":"Tundra 7 in"},{"n":"MIB2 6,5 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 127 $","atelier":false}],"r":false,"aMin":2016,"aMax":2020,"ne":"MIB2 6.5 in"},{"n":"Volvo 9,1 po","t":"central","opts":[{"o":"Écran complet (LCD + tactile)","p":"1 286 $","atelier":false}],"r":false,"aMin":2015,"aMax":2022,"ne":"Volvo 9.1 in"}];
+        var DONNEES = {"Acura":{"MDX":[0],"TLX":[0]},"Buick":{"Encore":[1]},"Cadillac":{"ATS":[2,3],"CTS":[2,3],"Escalade":[2,3,4],"SRX":[2,3],"XT5":[5],"XT6":[5],"XTS":[2,3]},"Chevrolet":{"Blazer":[6],"Colorado":[7],"Equinox":[8],"Malibu":[9],"Silverado":[7],"Sonic":[10],"Spark":[10],"Suburban":[11,4,7],"Tahoe":[11,4,7],"Traverse":[12],"Trax":[10],"Volt":[13]},"Chrysler":{"300":[14,15,16,17,18,19,20],"Pacifica":[14,15,16,17,18,19,20,21]},"Dodge":{"Charger":[14,15,16,17,18,19,20],"Dart":[14,15,16,17,18,19,20],"Durango":[14,15,16,17,18,19,20,22],"Journey":[14,15,16,17,18,19,20]},"Ford":{"Edge":[23,24,25,26,27],"Escape":[23,28,25,26,27],"Explorer":[23,25,26,27],"F-150":[23,25,26,27],"Focus":[28],"Fusion":[23,25,26,27]},"GMC":{"Acadia":[7],"Canyon":[7],"Sierra":[7],"Yukon":[11,4,7]},"Honda":{"Accord":[29,30],"CR-V":[31],"Civic":[29],"Fit":[29],"HR-V":[29,32],"Odyssey":[0],"Pilot":[29]},"Hyundai":{"Sonata":[33,34,35],"Veloster":[33,34,35]},"Jeep":{"Compass":[14,15,16,17,18,19,36,20,37],"Grand Cherokee":[14,15,16,17,18,19,20,21],"Renegade":[14,15,16,17,18,19,36,20,37],"Wrangler":[38]},"Kia":{"Forte":[39],"Sorento":[33,34,35],"Soul":[33,34,35]},"Lexus":{"GS":[40],"IS":[40],"RX":[40]},"Lincoln":{"MKC":[23,25,26,27],"MKX":[23,25,26,27],"MKZ":[23,25,26,27]},"Mazda":{"CX-3":[41],"CX-5":[42,43,44],"CX-9":[45],"MX-5":[41],"Mazda3":[41,46],"Mazda6":[47],"Scion iA":[41]},"Mitsubishi":{"Mirage":[48],"Outlander":[49,48]},"Nissan":{"Altima":[50],"Frontier":[51],"Kicks":[52],"Pathfinder":[53],"Sentra":[50],"Titan":[54],"Titan XD":[54],"Versa":[52]},"Ram":{"Ram 1500":[14,15,16,55,17,18,19,20,21,56],"Ram 2500":[14,15,16,55,17,18,19,20,21,56],"Ram 3500":[14,15,16,55,17,18,19,20,21,56],"Ram 4500":[14,15,16,17,18,19,20,21,56],"Ram 5500":[14,15,16,17,18,19,20,21,56]},"Subaru":{"Legacy":[57],"Outback":[57]},"Tesla":{"Model S":[58],"Model X":[58]},"Toyota":{"Camry":[59,60,61],"Corolla":[59],"Highlander":[62],"Prius C":[59],"RAV4":[59,63],"Tundra":[64]},"Volkswagen":{"Golf":[65]},"Volvo":{"S60":[66],"V60":[66],"XC40":[66],"XC60":[66],"XC90":[66]}};
+        var ANNEE_MAX = 2026;
+
+        var T = {
+            fr: {
+                choisir: 'Choisir…',
+                marqueDabord: 'Choisir la marque d’abord…',
+                modeleDabord: 'Choisir le modèle d’abord…',
+                anneeDabord: 'Choisir l’année d’abord…',
+                typeDabord: 'Choisir le type d’écran d’abord…',
+                nsp: 'Je ne sais pas',
+                autreModele: 'Autre modèle',
+                toutesAnnees: 'Toutes les années',
+                autreEcran: 'Autre / Je ne sais pas',
+                types: { central: 'Écran tactile central', tableau: 'Tableau de bord', arriere: 'Écran arrière' },
+                opts: {},
+                atelier: 'Prix à établir en atelier',
+                kicker: 'Votre écran',
+                aConfirmer: 'Écran à confirmer',
+                apresDiag: 'On confirme quel écran il vous faut après le diagnostic.',
+                prixAConfirmer: 'Prix à confirmer',
+                appelez: 'Appelez-nous au 1.418.666.9769, ou laissez vos coordonnées ci-dessous.',
+                dispoAConfirmer: 'Disponibilité à confirmer en atelier.',
+                taxes: 'Prix approximatif, avant taxes. Les taxes s’ajoutent.',
+                atelierTel: 'Appelez-nous au 1.418.666.9769 pour établir le prix.',
+                enStock: 'En stock chez notre fournisseur',
+                rupture: 'En rupture de stock chez notre fournisseur, disponibilité à confirmer',
+                cond: 'Prix approximatif. Le diagnostic n’est pas inclus. Le prix final est confirmé par soumission écrite, après le diagnostic de votre véhicule.',
+                aPreciser: 'Véhicule à préciser',
+                compteTout: function (n) { return '<strong>' + n + ' lignes de prix</strong>'; },
+                compte: function (n, total) {
+                    return '<strong>' + n + ' ligne' + (n > 1 ? 's' : '') + ' trouvée' + (n > 1 ? 's' : '') + '</strong> sur ' + total;
+                },
+                manque: 'Il manque : ',
+                champs: { nom: 'votre nom', tel: 'votre numéro de téléphone', courriel: 'votre courriel', courrielValide: 'un courriel valide', consent: 'votre consentement' },
+                erreurEnvoi: 'L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au 1.418.666.9769.'
+            },
+            en: {
+                choisir: 'Choose…',
+                marqueDabord: 'Choose the make first…',
+                modeleDabord: 'Choose the model first…',
+                anneeDabord: 'Choose the year first…',
+                typeDabord: 'Choose the screen type first…',
+                nsp: 'I don’t know',
+                autreModele: 'Other model',
+                toutesAnnees: 'All years',
+                autreEcran: 'Other / I don’t know',
+                types: { central: 'Center touchscreen', tableau: 'Instrument cluster', arriere: 'Rear screen' },
+                opts: {
+                    'Tactile seulement': 'Touch panel only',
+                    'Écran complet (LCD + tactile)': 'Complete screen (LCD + touch)',
+                    'Écran (LCD)': 'Screen (LCD)'
+                },
+                atelier: 'Price set at the shop',
+                kicker: 'Your screen',
+                aConfirmer: 'Screen to be confirmed',
+                apresDiag: 'We confirm which screen you need after the diagnostic.',
+                prixAConfirmer: 'Price to be confirmed',
+                appelez: 'Call us at 1.418.666.9769, or leave your contact details below.',
+                dispoAConfirmer: 'Availability to be confirmed at the shop.',
+                taxes: 'Approximate price, before taxes. Taxes are extra.',
+                atelierTel: 'Call us at 1.418.666.9769 to set the price.',
+                enStock: 'In stock at our supplier',
+                rupture: 'Out of stock at our supplier, availability to be confirmed',
+                cond: 'Approximate price. The diagnostic is not included. The final price is confirmed by written quote, after your vehicle has been diagnosed.',
+                aPreciser: 'Vehicle to be specified',
+                compteTout: function (n) { return '<strong>' + n + ' price lines</strong>'; },
+                compte: function (n, total) {
+                    return '<strong>' + n + ' line' + (n > 1 ? 's' : '') + ' found</strong> out of ' + total;
+                },
+                manque: 'Missing: ',
+                champs: { nom: 'your name', tel: 'your phone number', courriel: 'your email', courrielValide: 'a valid email', consent: 'your consent' },
+                erreurEnvoi: 'Sending failed. Please try again, or call us at 1.418.666.9769.'
+            }
+        };
+
+        var lang = 'fr';
+        try { if (localStorage.getItem('electrauto-lang') === 'en') lang = 'en'; } catch (e) {}
+        function t() { return T[lang]; }
+        function el(id) { return document.getElementById(id); }
+        function esc(x) {
+            return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function pliat(x) {
+            return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        }
+        function nomLigne(l) { return lang === 'en' ? l.ne : l.n; }
+        function nomOption(o) { return t().opts[o] || o; }
+        function prix(p) {
+            if (!p) return t().atelier;
+            if (lang === 'fr') return p.replace(/ /g, ' ');
+            return '$' + parseInt(p.replace(/\D/g, ''), 10).toLocaleString('en-CA');
+        }
+
+        // ================= Selecteur etape par etape =================
+        var sMarque = el('s-marque'), sModele = el('s-modele'), sAnnee = el('s-annee'),
+            sType = el('s-type'), sEcran = el('s-ecran'),
+            noteMarque = el('s-note-marque'), noteModele = el('s-note-modele'),
+            resultat = el('s-resultat'), demande = el('s-demande');
+        var NSP = '__nsp', AUTRE = '__autre';
+        var etat = { marque: '', modele: '', annee: '', type: '', ecran: '' };
+        var optionsCourantes = [];
+
+        function lignesPour(marque, modele) {
+            var modeles = DONNEES[marque] || {}, index = [];
+            var noms = (modele === AUTRE || modele === NSP) ? Object.keys(modeles) : [modele];
+            noms.forEach(function (m) {
+                (modeles[m] || []).forEach(function (i) { if (index.indexOf(i) < 0) index.push(i); });
+            });
+            return index.map(function (i) { return LIGNES[i]; });
+        }
+        function anneesPour(lignes) {
+            var vu = {};
+            lignes.forEach(function (l) {
+                if (l.aMin === null) return;
+                var fin = l.aMax === null ? ANNEE_MAX : l.aMax;
+                for (var a = l.aMin; a <= fin; a++) vu[a] = true;
+            });
+            return Object.keys(vu).map(Number).sort(function (a, b) { return a - b; });
+        }
+        function filtreAnnee(lignes, annee) {
+            if (!annee || annee === NSP) return lignes.slice();
+            var a = parseInt(annee, 10);
+            return lignes.filter(function (l) {
+                if (l.aMin === null) return true;
+                var fin = l.aMax === null ? ANNEE_MAX : l.aMax;
+                return l.aMin <= a && a <= fin;
+            });
+        }
+        function filtreType(lignes, type) {
+            if (!type || type === NSP) return lignes.slice();
+            return lignes.filter(function (l) { return l.t === type; });
+        }
+
+        // Remplit un menu : items = [[valeur, libelle], ...]
+        function remplir(sel, premier, items, valeur) {
+            var h = '<option value="">' + esc(premier) + '</option>';
+            items.forEach(function (it) { h += '<option value="' + esc(it[0]) + '">' + esc(it[1]) + '</option>'; });
+            sel.innerHTML = h;
+            sel.disabled = false;
+            sel.value = valeur || '';
+        }
+        function bloquer(sel, texte) {
+            sel.innerHTML = '<option value="">' + esc(texte) + '</option>';
+            sel.disabled = true;
+        }
+
+        // Reconstruit les cinq menus a partir de l'etat, dans la langue
+        // courante. Sert apres chaque choix et au changement de langue.
+        function construire() {
+            var L = t();
+            remplir(sMarque, L.choisir, MARQUES.map(function (m) { return [m, m]; }).concat([[NSP, L.nsp]]), etat.marque);
+
+            noteMarque.className = 'ecran__note' + (etat.marque === NSP ? ' show' : '');
+            noteModele.className = 'ecran__note' + (etat.modele === AUTRE ? ' show' : '');
+
+            if (!etat.marque || etat.marque === NSP) {
+                bloquer(sModele, L.marqueDabord); bloquer(sAnnee, L.modeleDabord);
+                bloquer(sType, L.anneeDabord); bloquer(sEcran, L.typeDabord);
+                return;
+            }
+            var modeles = Object.keys(DONNEES[etat.marque] || {}).sort();
+            remplir(sModele, L.choisir, modeles.map(function (m) { return [m, m]; })
+                .concat([[AUTRE, L.autreModele], [NSP, L.nsp]]), etat.modele);
+
+            if (!etat.modele) {
+                bloquer(sAnnee, L.modeleDabord); bloquer(sType, L.anneeDabord); bloquer(sEcran, L.typeDabord);
+                return;
+            }
+            var lignesModele = lignesPour(etat.marque, etat.modele);
+            var annees = anneesPour(lignesModele);
+            if (!annees.length) {
+                // Aucune annee connue pour ce modele : on passe l'etape.
+                etat.annee = NSP;
+                remplir(sAnnee, L.choisir, [[NSP, L.toutesAnnees]], NSP);
+            } else {
+                remplir(sAnnee, L.choisir, annees.map(function (a) { return [String(a), String(a)]; })
+                    .concat([[NSP, L.nsp]]), etat.annee);
+            }
+
+            if (!etat.annee) { bloquer(sType, L.anneeDabord); bloquer(sEcran, L.typeDabord); return; }
+            var lignesAnnee = filtreAnnee(lignesModele, etat.annee);
+            var types = {};
+            lignesAnnee.forEach(function (l) { types[l.t] = true; });
+            remplir(sType, L.choisir, ['central', 'tableau', 'arriere'].filter(function (k) { return types[k]; })
+                .map(function (k) { return [k, L.types[k]]; }).concat([[NSP, L.nsp]]), etat.type);
+
+            if (!etat.type) { bloquer(sEcran, L.typeDabord); return; }
+            // Un meme ecran peut etre inscrit pour plusieurs modeles avec des
+            // annees differentes : on ne le propose qu'une fois.
+            optionsCourantes = [];
+            var dejaVu = {};
+            filtreType(lignesAnnee, etat.type).forEach(function (l) {
+                l.opts.forEach(function (o) {
+                    var cle = [l.n, o.o, o.p, l.r].join('|');
+                    if (dejaVu[cle]) return;
+                    dejaVu[cle] = true;
+                    optionsCourantes.push({ ligne: l, opt: o });
+                });
+            });
+            remplir(sEcran, L.choisir, optionsCourantes.map(function (o, i) {
+                return [String(i), nomLigne(o.ligne) + ' — ' + nomOption(o.opt.o) + ' — ' + prix(o.opt.p)];
+            }).concat([[AUTRE, L.autreEcran]]), etat.ecran);
+        }
+
+        function vehiculeTexte(enFrancais) {
+            var parts = [];
+            if (etat.marque && etat.marque !== NSP) parts.push(etat.marque);
+            if (etat.modele && etat.modele !== NSP && etat.modele !== AUTRE) parts.push(etat.modele);
+            if (etat.annee && etat.annee !== NSP) parts.push(etat.annee);
+            return parts.join(' ') || (enFrancais ? T.fr.aPreciser : t().aPreciser);
+        }
+        function choixCourant() {
+            if (!etat.ecran) return null;
+            if (etat.ecran === AUTRE) return { autre: true };
+            return optionsCourantes[parseInt(etat.ecran, 10)] || null;
+        }
+
+        function afficherResultat() {
+            var c = choixCourant(), L = t();
+            if (!c) {
+                resultat.className = 'outil__reponse ecran__resultat';
+                resultat.innerHTML = '';
+                demande.classList.remove('show');
+                return;
+            }
+            var nom, option, prixTxt, prixTexte = false, taxes, dispo, dispoCls = '';
+            if (c.autre) {
+                nom = L.aConfirmer; option = L.apresDiag; prixTxt = L.prixAConfirmer; prixTexte = true;
+                taxes = L.appelez; dispo = L.dispoAConfirmer;
+            } else {
+                nom = nomLigne(c.ligne);
+                option = L.types[c.ligne.t] + ' — ' + nomOption(c.opt.o);
+                prixTxt = prix(c.opt.p);
+                prixTexte = !c.opt.p;
+                taxes = c.opt.p ? L.taxes : L.atelierTel;
+                dispo = c.ligne.r ? L.rupture : L.enStock;
+                dispoCls = c.ligne.r ? ' rupture' : ' ok';
+            }
+            resultat.className = 'outil__reponse oui ecran__resultat';
+            resultat.innerHTML =
+                '<div>' +
+                    '<p class="ecran__kicker">' + esc(L.kicker) + '</p>' +
+                    '<p class="ecran__nom">' + esc(nom) + '</p>' +
+                    '<p>' + esc(vehiculeTexte(false)) + '</p>' +
+                    '<p>' + esc(option) + '</p>' +
+                '</div>' +
+                '<div class="ecran__cote">' +
+                    '<p class="ecran__prix' + (prixTexte ? ' ecran__prix--texte' : '') + '">' + esc(prixTxt) + '</p>' +
+                    '<p class="ecran__taxes">' + esc(taxes) + '</p>' +
+                    '<p class="ecran__dispo' + dispoCls + '">' + esc(dispo) + '</p>' +
+                '</div>' +
+                '<p class="ecran__cond">' + esc(L.cond) + '</p>';
+            demande.classList.add('show');
+        }
+
+        var ORDRE = ['marque', 'modele', 'annee', 'type', 'ecran'];
+        function choisir(cle, valeur) {
+            etat[cle] = valeur;
+            // Un choix efface les etapes qui suivent.
+            for (var i = ORDRE.indexOf(cle) + 1; i < ORDRE.length; i++) etat[ORDRE[i]] = '';
+            construire();
+            afficherResultat();
+            remettreFormulaire();
+            if (cle === 'ecran' && valeur) resultat.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        sMarque.addEventListener('change', function () { choisir('marque', sMarque.value); });
+        sModele.addEventListener('change', function () { choisir('modele', sModele.value); });
+        sAnnee.addEventListener('change', function () { choisir('annee', sAnnee.value); });
+        sType.addEventListener('change', function () { choisir('type', sType.value); });
+        sEcran.addEventListener('change', function () { choisir('ecran', sEcran.value); });
+        el('s-reset').addEventListener('click', function () { choisir('marque', ''); sMarque.focus(); });
+
+        // ================= Faire confirmer le prix =================
+        var form = el('ecran-form'), merci = el('d-merci'), statut = el('d-statut'), envoyer = el('d-envoyer');
+        function remettreFormulaire() {
+            form.style.display = '';
+            merci.classList.remove('show');
+            statut.textContent = '';
+            statut.className = 'form-status';
+        }
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var L = t(), manque = [];
+            var nom = el('d-nom').value.trim(), tel = el('d-tel').value.trim(), courriel = el('d-courriel').value.trim();
+            if (!nom) manque.push(L.champs.nom);
+            if (!tel) manque.push(L.champs.tel);
+            if (!courriel) manque.push(L.champs.courriel);
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)) manque.push(L.champs.courrielValide);
+            if (!el('d-consent').checked) manque.push(L.champs.consent);
+            if (manque.length) {
+                statut.textContent = L.manque + manque.join(', ') + '.';
+                statut.className = 'form-status error';
+                return;
+            }
+            var c = choixCourant() || { autre: true }, F = T.fr;
+            var ecranNom = c.autre ? F.aConfirmer : c.ligne.n;
+            var lignes = [
+                ['Véhicule', vehiculeTexte(true)],
+                ['Écran', ecranNom],
+                ['Type', c.autre ? 'À confirmer' : F.types[c.ligne.t]],
+                ['Option', c.autre ? 'À confirmer' : c.opt.o],
+                ['Prix approximatif affiché', c.autre ? F.prixAConfirmer : (c.opt.p ? c.opt.p + ' (avant taxes)' : F.atelier)],
+                ['Disponibilité affichée', c.autre ? F.dispoAConfirmer : (c.ligne.r ? F.rupture : F.enStock)],
+                ['Langue du client', lang === 'en' ? 'anglais' : 'français'],
+                ['Consentement (Loi 25)', 'Oui']
+            ];
+            var message = 'Demande de confirmation de prix, écran tactile.\n\n' +
+                lignes.map(function (l) { return l[0] + ' : ' + l[1]; }).join('\n') +
+                '\n\nEnvoyé depuis la page des prix d’écrans tactiles.';
+            envoyer.disabled = true;
+            envoyer.classList.add('btn-loading');
+            statut.textContent = '';
+            statut.className = 'form-status';
+            fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: nom, email: courriel, phone: tel, message: message,
+                    subject: 'Demande de prix : écran tactile (' + vehiculeTexte(true) + ')'
+                })
+            }).then(function (res) {
+                if (!res.ok) throw new Error(res.status);
+                form.style.display = 'none';
+                merci.classList.add('show');
+            }).catch(function () {
+                statut.textContent = t().erreurEnvoi;
+                statut.className = 'form-status error';
+            }).then(function () {
+                envoyer.disabled = false;
+                envoyer.classList.remove('btn-loading');
+            });
+        });
+
+        // ================= La liste des prix =================
+        var q = el('q'), fm = el('fmarque'), ft = el('ftaille'),
+            compte = el('compte'), aucun = el('aucun'),
+            groupes = [].slice.call(document.querySelectorAll('.ecran__groupe')),
+            totalLignes = document.querySelectorAll('.ecran__groupe tbody tr').length;
+        function filtrer() {
+            var texte = pliat(q.value.trim()), marque = fm.value, taille = ft.value, vus = 0;
+            groupes.forEach(function (g) {
+                var visible = false;
+                g.querySelectorAll('tbody tr').forEach(function (tr) {
+                    var ok = (!texte || tr.getAttribute('data-q').indexOf(texte) >= 0) &&
+                             (!marque || tr.getAttribute('data-brands').split(',').indexOf(marque) >= 0) &&
+                             (!taille || tr.getAttribute('data-size') === taille);
+                    tr.hidden = !ok;
+                    if (ok) { visible = true; vus++; }
+                });
+                g.hidden = !visible;
+            });
+            compte.innerHTML = (texte || marque || taille) ? t().compte(vus, totalLignes) : t().compteTout(totalLignes);
+            aucun.hidden = vus > 0;
+        }
+        q.addEventListener('input', filtrer);
+        fm.addEventListener('change', filtrer);
+        ft.addEventListener('change', filtrer);
+        el('reset').addEventListener('click', function () { q.value = ''; fm.value = ''; ft.value = ''; filtrer(); q.focus(); });
+
+        // ================= Langue =================
+        var cellesPrix = document.querySelectorAll('.ecran__table td[data-label-fr]');
+        function traduire() {
+            var ph = q.getAttribute('data-ph-' + lang);
+            if (ph) q.setAttribute('placeholder', ph);
+            for (var i = 0; i < cellesPrix.length; i++) {
+                cellesPrix[i].setAttribute('data-label', cellesPrix[i].getAttribute('data-label-' + lang));
+            }
+            construire();
+            afficherResultat();
+            filtrer();
+        }
+        var original = window.setLang;
+        window.setLang = function (l) {
+            original(l);
+            lang = (l === 'en') ? 'en' : 'fr';
+            traduire();
+        };
+        traduire();
+
+        // La FAQ : un seul groupe ouvert a la fois. Refermer un groupe
+        // remet ses questions a plat.
+        var blocs = [].slice.call(document.querySelectorAll('.faq__bloc'));
+        blocs.forEach(function (bloc) {
+            bloc.addEventListener('toggle', function () {
+                if (bloc.open) {
+                    blocs.forEach(function (autre) { if (autre !== bloc) autre.open = false; });
+                } else {
+                    bloc.querySelectorAll('.faq__item[open]').forEach(function (d) { d.open = false; });
+                }
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

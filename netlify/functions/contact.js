@@ -21,13 +21,16 @@ exports.handler = async (event) => {
     }
 
     try {
-        let { name, email, phone, message } = JSON.parse(event.body);
+        let { name, email, phone, message, subject } = JSON.parse(event.body);
 
         // Trim and enforce length limits
         name = String(name || '').trim().substring(0, 80);
         email = String(email || '').trim().substring(0, 120);
         phone = String(phone || '').trim().substring(0, 14);
         message = String(message || '').trim().substring(0, 2000);
+        // Optional: pages with their own form (e.g. the touchscreen price page)
+        // name the request so the shop can sort it at a glance.
+        subject = String(subject || '').replace(/[\r\n]+/g, ' ').trim().substring(0, 150) || 'Message du site web';
 
         if (!name || !email || !message) {
             return {
@@ -56,9 +59,9 @@ exports.handler = async (event) => {
                 from: 'Electrauto <noreply@electrautoquebec.com>',
                 to: [CONTACT_EMAIL],
                 reply_to: email,
-                subject: 'Message du site web',
+                subject,
                 html: `
-                    <h2>Message du site web</h2>
+                    <h2>${escapeHtml(subject)}</h2>
                     <table style="border-collapse:collapse; margin-top:16px;">
                         <tr>
                             <td style="padding:8px 16px 8px 0; font-weight:bold; color:#666;">Nom</td>
