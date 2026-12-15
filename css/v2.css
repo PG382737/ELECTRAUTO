@@ -2672,6 +2672,11 @@ a.contact__item--phone:hover .contact__arrow {
     line-height: 1.7;
 }
 
+/* Two description paragraphs in a row (Clonage page) need air between them. */
+.appt-hero__desc + .appt-hero__desc {
+    margin-top: 12px;
+}
+
 /* Form container */
 .appt-form {
     display: flex;
